@@ -1,4 +1,4 @@
-import pool from ./backend/db.js;
+import pool from ../backend/db.js;
 
 export async function getAllbilletter(){
     const result = await pool.query("SELECT * FROM billetter ORDER BY id");
