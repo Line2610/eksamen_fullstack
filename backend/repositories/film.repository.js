@@ -1,4 +1,4 @@
-import pool from "../config/db.js";
+import { pool } from "../config/db.js";
 
 export async function getAllFilms() {
   const result = await pool.query("SELECT * FROM films ORDER BY id");
