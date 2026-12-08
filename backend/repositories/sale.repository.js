@@ -25,7 +25,7 @@ export async function createSal(data) {
 export async function updateSal(id, data) {
   const { navn, antal_raekker, saeder_pr_raekke } = data;
 
-  const result = await pool.query("UPDATE sale SET navn = $1, antal_raekker = $2, saeder_pr_raekke = $3 WHERE id $4 RETURNING *", [navn, antal_raekker, saeder_pr_raekke, id]);
+  const result = await pool.query("UPDATE sale SET navn = $1, antal_raekker = $2, saeder_pr_raekke = $3 WHERE id = $4 RETURNING *", [navn, antal_raekker, saeder_pr_raekke, id]);
 
   if (result.rowCount === 0) {
     return null;
