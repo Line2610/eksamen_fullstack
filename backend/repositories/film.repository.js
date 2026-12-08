@@ -1,11 +1,11 @@
 import { pool } from "../config/db.js";
 
 export async function getAllFilms() {
-  const result = await pool.query("SELECT * FROM films ORDER BY id");
+  const result = await pool.query("SELECT * FROM film ORDER BY id");
   return result.rows;
 }
 
-export async function getFimById(id) {
+export async function getFilmById(id) {
   const result = await pool.query("SELECT * FROM film WHERE id = $1", [id]);
 
   if (result.rows.length === 0) {
