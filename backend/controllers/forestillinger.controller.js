@@ -1,4 +1,4 @@
-import * as forestillingerService from "../services/forestillinger.service.js";
+import * as forestillingerRepository from "../repositories/forestillinger.repository.js";
 
 export async function getAllForestillinger(rep, res) {
   try {
