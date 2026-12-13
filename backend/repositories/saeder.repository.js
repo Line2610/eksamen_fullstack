@@ -14,3 +14,4 @@ export async function getSaederBySalId(salId) {
   const result = await pool.query("SELECT * FROM saeder WHERE sal_id = $1 ORDER BY raekke, nummer", [salId]);
   return result.rows;
 }
+ 
