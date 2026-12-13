@@ -1,16 +1,16 @@
 import pool from "../db.js";
 
-export async function getALLSaeder() {
-  const result = await pool.query("SELECT * FROM saeder WHERE sal_id = $1 ORDER BY id", [salId]);
+export async function getAllSaeder() {
+  const result = await pool.query("SELECT * FROM saeder ORDER BY id");
   return result.rows;
 }
 
-export async function getSaedeByid(id) {
+export async function getSaedeById(id) {
   const result = await pool.query("SELECT * FROM saeder WHERE id = $1", [id]);
   return result.rows[0];
 }
 
 export async function getSaederBySalId(salId) {
-  const result = await pool.query("SELECT * FROM saeder WHERE id = $1", [salId]);
-  return result.rows[0];
+  const result = await pool.query("SELECT * FROM saeder WHERE sal_id = $1 ORDER BY raekke, nummer", [salId]);
+  return result.rows;
 }
