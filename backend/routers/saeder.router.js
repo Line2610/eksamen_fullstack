@@ -1,4 +1,4 @@
-import * as saederController from "../controllers/saederController.js";
+import * as saederController from "../controllers/saeder.controller.js";
 import express from "express";
 
 const saederRouter = express.Router();

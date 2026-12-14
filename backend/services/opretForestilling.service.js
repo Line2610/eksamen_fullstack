@@ -1,6 +1,7 @@
-import * as forestillingRepository from "../../repositories/forestillingRepository.js";
-import * as salRepository from "../../repositories/salRepository.js";
-import * as filmRepository from "../../repositories/filmRepository.js";
+import * as forestillingRepository from "../repositories/forestillingRepository.js";
+import * as salRepository from "../repositories/salRepository.js";
+import * as filmRepository from "../repositories/filmRepository.js";
+import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function opretForestilling(data) {
   // 1. Undersøg om filmen findes

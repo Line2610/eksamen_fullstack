@@ -31,6 +31,14 @@ export async function getFilmByGenreId(genrerId) {
   return result.rows;
 }
 
+export async function getFilmGenre(filmId, genrerId) {
+  const result = await pool.query(
+    "SELECT * FROM film_genrer WHERE film_id = $1 AND genrer_id = $2",
+    [filmId, genrerId],
+  );
+  return result.rows[0];
+}
+
 export async function createFilmGenre(filmId, genrerId) {
   const result = await pool.query(
     `INSERT INTO film_genrer (film_id, genrer_id) 

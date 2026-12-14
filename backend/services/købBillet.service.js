@@ -1,7 +1,8 @@
-import * as billetRepository from "../../repositories/billetter.repository.js";
-import * as forestillingRepository from "../../repositories/forestillinger.repository.js";
-import * as saedeRepository from "../../repositories/saeder.repository.js";
-import * as kundeRepository from "../../repositories/kunder.repository.js";
+import * as billetRepository from "../repositories/billetter.repository.js";
+import * as forestillingRepository from "../repositories/forestillinger.repository.js";
+import * as saedeRepository from "../repositories/saeder.repository.js";
+import * as kundeRepository from "../repositories/kunder.repository.js";
+import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function koebBillet(data) {
   // 1. Undersøg om forestillingen findes

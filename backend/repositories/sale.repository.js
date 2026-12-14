@@ -1,4 +1,4 @@
-import { pool } from "../db.js";
+import pool from "../db.js";
 
 export async function getAllSale() {
   const result = await pool.query("SELECT * FROM sale ORDER BY id");

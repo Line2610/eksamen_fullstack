@@ -11,7 +11,10 @@ export async function getFilmGenrerByFilmId(req, res) {
 }
 
 export async function addGenreToFilm(req, res) {
-  const filmGenre = await filmGenrerService.addGenreToFilm(req.params.filmId, req.body.genrer_id);
+  const filmGenre = await filmGenrerService.addGenreToFilm({
+    film_id: req.params.filmId,
+    genrer_id: req.body.genrer_id,
+  });
 
   res.status(201).json(filmGenre);
 }

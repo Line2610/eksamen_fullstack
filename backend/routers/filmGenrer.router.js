@@ -1,4 +1,4 @@
-import * as filmGenrerController from "../controllers/filmGenrerController.js";
+import * as filmGenrerController from "../controllers/filmGenrer.controller.js";
 import express from "express";
 
 const filmGenrerRouter = express.Router();

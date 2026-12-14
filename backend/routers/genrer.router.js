@@ -1,4 +1,4 @@
-import * as genrerController from "../controllers/genrerController.js";
+import * as genrerController from "../controllers/genrer.controller.js";
 import express from "express";
 
 const genrerRouter = express.Router();

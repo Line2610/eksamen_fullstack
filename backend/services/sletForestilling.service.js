@@ -1,9 +1,10 @@
-import * as forestillingRepository from "../../repositories/forestillinger.repository.js";
-import * as billetRepository from "../../repositories/billettter.repository.js";
+import * as forestillingRepository from "../repositories/forestillinger.repository.js";
+import * as billetRepository from "../repositories/billetter.repository.js";
+import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function sletForestilling(id) {
   // 1. Undersøg om forestillingen findes
-  const forestilling = await forestillingRepository.getForestillingById(id);
+  const forestilling = await forestillingRepository.getForestillingerById(id);
 
   if (!forestilling) {
     throw new HTTPError(404, "Forestilling ikke fundet");

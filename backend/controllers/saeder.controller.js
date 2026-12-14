@@ -1,4 +1,4 @@
-import * as saederRepository from "../repositories/saederRepository.js";
+import * as saederRepository from "../repositories/saeder.repository.js";
 
 export async function getAllSaeder(_req, res) {
   const saeder = await saederRepository.getAllSaeder();
