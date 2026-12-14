@@ -1,4 +1,5 @@
-import * as forestillingerService from "../services/forestillinger.service.js";
+import * as opretForestillingService from "../services/opretForestilling.service.js";
+import * as sletForestillingService from "../services/sletForestilling.service.js";
 
 export async function getAllForestillinger(rep, res) {
   try {
