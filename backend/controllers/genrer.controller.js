@@ -1,4 +1,5 @@
 import * as genrerRepository from "../repositories/genrer.repository.js";
+import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function getAllGenrer(_req, res) {
   const genrer = await genrerRepository.getAllGenrer();
@@ -6,7 +7,10 @@ export async function getAllGenrer(_req, res) {
 }
 
 export async function getGenreById(req, res) {
-  const genre = await genrerRepository.getGenreById(req.params.id);
+  const genre = await genrerRepository.getGenrerById(req.params.id);
+  if (!genre) {
+    throw new HTTPError(404, "Genre ikke fundet");
+  }
   res.status(200).json(genre);
 }
 
@@ -17,10 +21,16 @@ export async function createGenre(req, res) {
 
 export async function updateGenre(req, res) {
   const genre = await genrerRepository.updateGenre(req.params.id, req.body);
+  if (!genre) {
+    throw new HTTPError(404, "Genre ikke fundet");
+  }
   res.status(200).json(genre);
 }
 
 export async function deleteGenre(req, res) {
-  await genrerRepository.deleteGenre(req.params.id);
-  res.sendStatus(204);
+  const genre = await genrerRepository.deleteGenre(req.params.id);
+  if (!genre) {
+    throw new HTTPError(404, "Genre ikke fundet");
+  }
+  res.status(200).json(genre);
 }

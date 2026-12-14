@@ -7,6 +7,16 @@ export async function getAllBilletter() {
 
 export async function getBilletById(id) {
   const result = await pool.query("SELECT * FROM billetter WHERE id = $1", [id]);
+  return result.rows[0] ?? null;
+}
+
+export async function createBillet(data) {
+  const { forestilling_id, saede_id, kunde_id, koebetidspunkt, pris } = data;
+  const result = await pool.query(
+    `INSERT INTO billetter (forestilling_id, saede_id, kunde_id, koebetidspunkt, pris)
+     VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+    [forestilling_id, saede_id, kunde_id, koebetidspunkt, pris],
+  );
   return result.rows[0];
 }
 

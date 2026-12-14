@@ -1,6 +1,6 @@
-import * as forestillingRepository from "../repositories/forestillingRepository.js";
-import * as salRepository from "../repositories/salRepository.js";
-import * as filmRepository from "../repositories/filmRepository.js";
+import * as forestillingRepository from "../repositories/forestillinger.repository.js";
+import * as salRepository from "../repositories/sale.repository.js";
+import * as filmRepository from "../repositories/film.repository.js";
 import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function opretForestilling(data) {

@@ -12,7 +12,7 @@ export async function getBilletById(req, res) {
 }
 
 export async function createBillet(req, res) {
-  const billet = await billetterService.createBillet(req.body);
+  const billet = await billetterService.koebBillet(req.body);
   res.status(201).json(billet);
 }
 

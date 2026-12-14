@@ -6,7 +6,7 @@ import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function koebBillet(data) {
   // 1. Undersøg om forestillingen findes
-  const forestilling = await forestillingRepository.getForestillingById(data.forestilling_id);
+  const forestilling = await forestillingRepository.getForestillingerById(data.forestilling_id);
 
   if (!forestilling) {
     throw new HTTPError(404, "Forestilling ikke fundet");
@@ -32,19 +32,26 @@ export async function koebBillet(data) {
   }
 
   // 5. Undersøg om sædet allerede er solgt
-  const solgt = await billetRepository.erSaedeSolgt(data.forestilling_id, data.saede_id);
+  const solgt = await billetRepository.existsBilletForSaede(data.forestilling_id, data.saede_id);
 
   if (solgt) {
     throw new HTTPError(409, "Sædet er allerede solgt");
   }
 
   // 6. Undersøg om kunden allerede har købt 8 billetter
-  const antalBilletter = await billetRepository.antalBilletterForKunde(data.forestilling_id, data.kunde_id);
+  const antalBilletter = await billetRepository.countBilletterByKundeOgForestilling(
+    data.kunde_id,
+    data.forestilling_id,
+  );
 
   if (antalBilletter >= 8) {
     throw new HTTPError(409, "Kunden må maksimalt købe 8 billetter til en forestilling");
   }
 
   // 7. Opret billetten
-  return await billetRepository.createBillet(data);
+  return billetRepository.createBillet({
+    ...data,
+    koebetidspunkt: new Date(),
+    pris: forestilling.pris,
+  });
 }
