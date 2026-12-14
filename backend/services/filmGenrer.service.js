@@ -1,0 +1,29 @@
+import * as filmRepository from "../../repositories/film.repository.js";
+import * as genreRepository from "../../repositories/genrer.repository.js";
+import * as filmGenreRepository from "../../repositories/filmGenrer.repository.js";
+
+export async function tilfoejGenreTilFilm(data) {
+  // 1. Undersøg om filmen findes
+  const film = await filmRepository.getFilmById(data.film_id);
+
+  if (!film) {
+    throw new HTTPError(404, "Film ikke fundet");
+  }
+
+  // 2. Undersøg om genren findes
+  const genre = await genreRepository.getGenreById(data.genre_id);
+
+  if (!genre) {
+    throw new HTTPError(404, "Genre ikke fundet");
+  }
+
+  // 3. Undersøg om relationen allerede findes
+  const filmGenre = await filmGenreRepository.getFilmGenre(data.film_id, data.genre_id);
+
+  if (filmGenre) {
+    throw new HTTPError(409, "Filmen har allerede denne genre");
+  }
+
+  // 4. Opret relationen
+  return await filmGenreRepository.createFilmGenre(data);
+}
