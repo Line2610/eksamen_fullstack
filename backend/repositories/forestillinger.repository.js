@@ -1,4 +1,4 @@
-import { pool } from "../db.js";
+import pool from "../db.js";
 
 export async function getAllForestillinger() {
   const result = await pool.query(`SELECT forestillinger.id, forestillinger.film_id, film.titel, forestillinger.sal_id, sale.navn AS sal_navn,
@@ -25,6 +25,22 @@ export async function getForestillingerById(id) {
     return null;
   }
   return result.rows[0];
+}
+
+export async function erSalOptaget(salId, starttidspunkt, sluttidspunkt) {
+  const result = await pool.query(
+    `SELECT EXISTS (
+      SELECT 1
+      FROM forestillinger f
+      JOIN film fi ON fi.id = f.film_id
+      WHERE f.sal_id = $1
+      AND f.starttidspunkt < $3
+      AND f.starttidspunkt + (fi.varighed_min * INTERVAL '1 minute') > $2
+    ) AS optaget`,
+    [salId, starttidspunkt, sluttidspunkt],
+  );
+
+  return result.rows[0].optaget;
 }
 
 export async function createForestillinger(data) {
