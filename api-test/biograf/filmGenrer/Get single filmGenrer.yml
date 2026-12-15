@@ -1,0 +1,19 @@
+info:
+  name: Get single filmGenrer
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:3000/film-genrer/film/:filmId
+  params:
+    - name: filmId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

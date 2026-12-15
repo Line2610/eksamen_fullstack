@@ -1,4 +1,4 @@
-import { pool } from "../db.js";
+import pool from "../db.js";
 
 export async function getAllForestillinger() {
   const result = await pool.query(`SELECT forestillinger.id, forestillinger.film_id, film.titel, forestillinger.sal_id, sale.navn AS sal_navn,
