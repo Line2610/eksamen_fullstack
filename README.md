@@ -1,4 +1,126 @@
-Backend – Biograf API
+### Oversigt
+
+Gruppemedlemmer:
+
+Line Madsen 
+Github: Line2610
+
+Tamara Ujmajuridze 
+Github: Tamaraujma
+
+# Projekttype
+
+Biograf - bookingsystem
+
+# Projektets formål og anvendelse
+
+Projektet har til formål at udvikle et biografsystem, der gør det muligt at administrere biografens filmvisninger og håndtere billetsalg. Systemet er udviklet med en frontend, en backend og en PostgreSQL-database, som tilsammen sørger for at håndtere og opbevare systemets data.
+
+Systemet kan anvendes af biografmedarbejdere til at administrere film, genrer, sale, sæder, forestillinger og kunder samt til at håndtere billetkøb.
+
+Typiske brugsscenarier omfatter:
+
+Administration af film: Oprette, hente, opdatere og slette film samt tilknytte genrer til film.
+
+Administration af forestillinger: Oprette og slette forestillinger med tilhørende film, sal og starttidspunkt.
+
+Billetsalg: Registrere billetkøb til en bestemt forestilling og et eller flere sæder.
+
+Kundehåndtering: Oprette og hente kundeoplysninger i forbindelse med billetsalg.
+
+Administration af biografens faciliteter: Håndtere biografsale og deres tilhørende sæder.
+
+Systemet indeholder desuden forretningsregler, der sikrer, at centrale krav overholdes. Det omfatter blandt andet, at et sæde ikke kan sælges flere gange til samme forestilling, at der maksimalt kan købes otte billetter ad gangen, og at forestillinger ikke kan overlappe i samme sal.
+
+Formålet er dermed at skabe et samlet system, der håndterer biografens centrale administrative funktioner og sikrer konsistens mellem de forskellige data.
+
+### Frontend
+
+1. Opstart af frontend
+
+For at kunne udvikle på frontenden lokalt skal følgende være installeret:
+
+Node.js og npm
+
+Efter installer pakker ved at åbne en terminal, og naviger ind i frontend-mappen ved at skrive: cd frontend og npm install.
+
+Start backenden for at frontenden kan hente og sende data, skal backenden være startet.
+
+Åbn en separat terminal, naviger ind i backend-mappen, og start serveren:
+
+cd backend
+npm run dev
+
+Backenden skal køre, mens der udvikles på frontenden, da frontenden kommunikerer med backenden via API-endpoints.
+
+Derefter start frontenden.
+
+Åbn endnu en terminal, og naviger ind i frontend-mappen:
+
+cd frontend
+
+Start udviklingsserveren med:
+
+npm run dev
+
+Når udviklingsserveren er startet, vises en lokal URL i terminalen:
+
+http://localhost:5173
+
+Åbn URL'en i en browser for at tilgå frontenden.
+
+
+
+Frontenden kommunikerer med backenden via HTTP-requests til backendens API-endpoints.
+
+For at forbindelsen fungerer, skal backenden være startet, og frontendens requests skal pege på den korrekte backend-URL og port.
+
+Hvis backenden kører på http://localhost:3000, skal frontendens API-kald bruge denne adresse sammen med de relevante endpoints.
+
+
+
+Når både frontend og backend kører, kan der udvikles på frontenden. Ændringer i React-koden opdateres automatisk i browseren via Vites udviklingsserver.
+
+Begge servere skal være startet i hver sin terminal under lokal udvikling.
+
+2. Komponenter og mappestruktur
+
+
+frontend/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   ├── Sidebar.jsx
+│   │   ├── Header.jsx
+│   │   └── Layout.jsx
+│   │
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── Film.jsx
+│   │   ├── Forestillinger.jsx
+│   │   ├── Billetter.jsx
+│   │   ├── Kunder.jsx
+│   │   ├── Sale.jsx
+│   │   └── Genrer.jsx
+│   │
+│   ├── services/
+│   │   ├── filmService.js
+│   │   ├── forestillingService.js
+│   │   └── billetService.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+└── package.json
+
+3. Wireframes
+
+Wireframes findes under mappen docs. Her kan man se wireframes over alle sider for at få strukturen for frontenden. 
+
+### Backend
 
 1. Lokal opsætning og opstart
 
@@ -8,13 +130,8 @@ Node.js, npm, PostgreSQL, pgAdmin (til administration af databasen) og Git.
 
 Så skal man hente projektet og installer pakker.
 
-Den ene stuterende kloner projektet fra GitHub, som den anden i gruppen har oprettet i repository.
+Start med at klone projektets GitHub repository. Åbn derefter terminalen i projektmappen, og naviger til backend-mappen med kommandoen: cd backend. npm install.
 
-Derefter åbner man terminalen og kommer ind i backend-mappen ved at skrive: cd backend.
-
-Her skriver man følgende kommando:
-
-npm install, som installerer de pakker, som projektet skal bruge.
 
 
 2. Opret databasen
@@ -27,9 +144,13 @@ Højreklik på Databases, og vælg Create → Database.
 
 Giv databasen navnet biograf, og gem.
 
-Åbn den nye database, og brug Query Tool til at køre projektets SQL-filer.
+Åbn den nye database, og brug Query Tool til at køre projektets SQL-filer:
+- 1.schema.sql
+- 2.seed.sql
 
 Kontrollér under Schemas → public → Tables, at tabellerne er oprettet korrekt.
+
+
 
 
 3. Opsætning af .env
@@ -97,21 +218,44 @@ Ved funktioner, hvor der ikke er behov for forretningsregler, kan controlleren k
 
 6. Mappestruktur
 
-backend/
+Projektet er opdelt i fem hovedmapper, som hver har deres eget formål.
+
+biograf/
 │
-├── controllers/
-├── dtos/
-├── errorhandling/
-├── repositories/
-├── routes/
-├── services/
+├── api-test/
+│   └── Bruno endpoints og API-tests
 │
-├── .env
-├── .env.example
-├── app.js
-├── db.js
-├── package.json
-└── package-lock.json
+├── backend/
+│   ├── controllers/
+│   ├── database/
+│   │   ├── schema.sql
+│   │   └── seed.sql
+│   ├── dtos/
+│   ├── errorhandling/
+│   ├── repositories/
+│   ├── routes/
+│   ├── services/
+│   ├── .env.example
+│   ├── app.js
+│   ├── db.js
+│   ├── package.json
+│   └── package-lock.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   └── ...
+│
+├── docs/
+│   ├── pseudokode/
+│   ├── wireframes/
+│   └── ER-diagram.pdf
+│
+└── README.md
+
+
 
 7. Navngivning
 
@@ -170,4 +314,104 @@ En film kan have flere genrer, og en genre kan tilhøre flere film. Dette håndt
 
 API'et anvender disse ressourcer til at håndtere biografens film, forestillinger, kunder og billetsalg.
 
+
+10. service funktioner
+
+De særlige servicefunktioner indeholder applikationens forretningslogik og håndterer regler, som ikke alene kan håndteres af databasens constraints.
+
+Pseudokode for servicefunktionerne findes i docs-mappen.
+
+
+11. API beskrivelser
+
+API'et giver adgang til projektets otte ressourcer gennem HTTP-metoderne GET, POST, PUT og DELETE.
+
+Alle endpoints tilgås lokalt via `http://localhost:3000`.
+
+### Forestillinger
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/forestillinger` | Henter alle forestillinger. |
+| GET | `/forestillinger/:id` | Henter en bestemt forestilling. |
+| POST | `/forestillinger` | Opretter en ny forestilling. |
+| PUT | `/forestillinger/:id` | Opdaterer en eksisterende forestilling. |
+| DELETE | `/forestillinger/:id` | Sletter en forestilling. |
+
+### Billetter
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/billetter` | Henter alle billetter. |
+| GET | `/billetter/:id` | Henter en bestemt billet. |
+| POST | `/billetter` | Køber en billet. |
+| DELETE | `/billetter/:id` | Sletter en billet. |
+
+### Film
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/film` | Henter alle film. |
+| GET | `/film/:id` | Henter en bestemt film. |
+| POST | `/film` | Opretter en ny film. |
+| PUT | `/film/:id` | Opdaterer en eksisterende film. |
+| DELETE | `/film/:id` | Sletter en film. |
+
+### Film_genrer
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/film-genrer` | Henter alle relationer mellem film og genrer. |
+| GET | `/film-genrer/film/:filmId` | Henter alle genrer tilknyttet en bestemt film. |
+| POST | `/film-genrer/film/:filmId` | Tilføjer en genre til en bestemt film. |
+| DELETE | `/film-genrer/film/:filmId/genre/:genreId` | Fjerner en genre fra en bestemt film. |
+
+### Genrer
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/genrer` | Henter alle genrer. |
+| GET | `/genrer/:id` | Henter en bestemt genre. |
+| POST | `/genrer` | Opretter en ny genre. |
+| PUT | `/genrer/:id` | Opdaterer en eksisterende genre. |
+| DELETE | `/genrer/:id` | Sletter en genre. |
+
+### Kunder
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/kunder` | Henter alle kunder. |
+| GET | `/kunder/:id` | Henter en bestemt kunde. |
+| POST | `/kunder` | Opretter en ny kunde. |
+| PUT | `/kunder/:id` | Opdaterer en eksisterende kunde. |
+| DELETE | `/kunder/:id` | Sletter en kunde. |
+
+### Sæder
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/saeder` | Henter alle sæder. |
+| GET | `/saeder/:id` | Henter et bestemt sæde. |
+| GET | `/saeder/sal/:salId` | Henter alle sæder i en bestemt sal. |
+
+### Sale
+
+| Method | Route | Beskrivelse |
+|---|---|---|
+| GET | `/sale` | Henter alle sale. |
+| GET | `/sale/:id` | Henter en bestemt sal. |
+| POST | `/sale` | Opretter en ny sal. |
+| PUT | `/sale/:id` | Opdaterer en eksisterende sal. |
+| DELETE | `/sale/:id` | Sletter en sal. |
+
+
+### Database
+
+Projektets SQL-filer findes i mappen backend/database/.
+
+schema.sql – indeholder oprettelsen af databasens tabeller og relationer.
+
+seed.sql – indeholder projektets testdata.
+
+Databasens E/R-diagram findes i docs-mappen og viser tabeller, felter, datatyper, primærnøgler og fremmednøgler.
 
