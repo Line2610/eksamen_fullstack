@@ -20,6 +20,11 @@ export async function createBillet(data) {
   return result.rows[0];
 }
 
+export async function deleteBillet(id) {
+  const result = await pool.query("DELETE FROM billetter WHERE id = $1 RETURNING *", [id]);
+  return result.rows[0] ?? null;
+}
+
 export async function getBilletterByForestillingId(forestillingId) {
   const result = await pool.query(
     "SELECT * FROM billetter WHERE forestilling_id = $1",
