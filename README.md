@@ -2,51 +2,40 @@ Backend – Biograf API
 
 1. Lokal opsætning og opstart
 
-Forudsætninger
-
 For at kunne udvikle på backenden lokalt skal følgende være installeret:
 
-Node.js
+Node.js, npm, PostgreSQL, pgAdmin (til administration af databasen) og Git. 
 
-npm
+Så skal man hente projektet og installer pakker.
 
-PostgreSQL
+Den ene stuterende kloner projektet fra GitHub, som den anden i gruppen har oprettet i repository.
 
-pgAdmin (til administration af databasen)
+Derefter åbner man terminalen og kommer ind i backend-mappen ved at skrive: cd backend.
 
-Git
+Her skriver man følgende kommando:
 
-Hent projektet og installer dependencies
+npm install, som installerer de pakker, som projektet skal bruge.
 
-Klon projektet fra GitHub.
 
-Åbn terminalen og naviger ind i backend-mappen:
+2. Opret databasen
 
-cd backend
+Projektet bruger PostgreSQL som database.
 
-Installer projektets dependencies:
+Åbn pgAdmin, og opret forbindelse til jeres lokale PostgreSQL-server.
 
-npm install
+Højreklik på Databases, og vælg Create → Database.
 
-Opsætning af database
+Giv databasen navnet biograf, og gem.
 
-Backenden bruger en PostgreSQL-database med navnet biograf.
+Åbn den nye database, og brug Query Tool til at køre projektets SQL-filer.
 
-For at få databasen til at fungere lokalt skal man:
+Kontrollér under Schemas → public → Tables, at tabellerne er oprettet korrekt.
 
-Åbne PostgreSQL via pgAdmin.
 
-Oprette en database med navnet biograf.
-
-Køre projektets SQL-filer for at oprette tabeller og indsætte eventuelle startdata.
-
-Kontrollere, at databasen er oprettet korrekt.
-
-Opsætning af .env
+3. Opsætning af .env
 
 Backenden bruger en .env-fil til at håndtere forbindelsen til databasen.
-
-Opret en fil med navnet .env i backend-mappen med følgende indhold:
+Man opretter en fil med navnet .env i backend-mappen med følgende indhold:
 
 DB_HOST=localhost
 DB_PORT=5432
@@ -54,25 +43,27 @@ DB_NAME=biograf
 DB_USER=postgres
 DB_PASSWORD=DIN_ADGANGSKODE
 
-Erstat DIN_ADGANGSKODE med den adgangskode, der er valgt til den lokale PostgreSQL-bruger.
+Erstat DIN_ADGANGSKODE med den adgangskode du har lavet på PostgreSQL.
 
 .env-filen indeholder lokale og personlige databaseoplysninger og må derfor ikke uploades til GitHub.
+Derfor laver man en .env.example, som indeholder de nødvendige variabler uden personlige adgangskoder. 
+Denne fil kan bruges som udgangspunkt, når en ny udvikler skal opsætte projektet.
 
-I stedet findes en .env.example, som indeholder de nødvendige variabler uden personlige adgangskoder. Denne fil kan bruges som udgangspunkt, når en ny udvikler skal opsætte projektet.
 
-Start backenden
 
-Når dependencies er installeret, databasen er oprettet, og .env-filen er konfigureret, kan backenden startes fra backend-mappen:
+4. Start backenden
 
-npm run dev
+Når pakkerne er installeret, databasen er oprettet, og .env-filen er lavet, 
+kan backenden startes ved at skrive "npm run dev". 
+Backenden starter herefter lokalt og kan tilgås via porten 3000.
 
-Backenden starter herefter lokalt og kan tilgås via den port, der er konfigureret i projektet.
 
-2. Arkitektur og mappestruktur
+
+5. Arkitektur og mappestruktur
 
 Backenden er udviklet med Node.js og Express og bruger PostgreSQL som database.
 
-Projektet er opbygget med en lagdelt arkitektur, hvor ansvaret er fordelt mellem forskellige mapper.
+Projektet er opbygget i forskellige mapper, som hver har sit eget ansvar.
 
 Arkitektur
 
@@ -102,9 +93,9 @@ Repositories
    ↓
 PostgreSQL
 
-Ved funktioner, hvor der ikke er behov for særskilt forretningslogik, kan controlleren kommunikere direkte med repository.
+Ved funktioner, hvor der ikke er behov for forretningsregler, kan controlleren kommunikere direkte med repository.
 
-Mappestruktur
+6. Mappestruktur
 
 backend/
 │
@@ -122,7 +113,7 @@ backend/
 ├── package.json
 └── package-lock.json
 
-Navngivning
+7. Navngivning
 
 Projektet følger disse navngivningsprincipper:
 
@@ -136,47 +127,32 @@ Services navngives efter den handling, de udfører, eksempelvis opretForestillin
 
 Databasens tabeller navngives med små bogstaver og flertalsform, eksempelvis forestillinger og billetter.
 
-3. Ressourceoversigt
+
+
+8. Ressourceoversigt
 
 API'et arbejder med følgende ressourcer:
 
-Ressource
 
-Beskrivelse
+Film: Indeholder information om biografens film.
 
-Film
+Genrer: Indeholder de forskellige filmgenrer.
 
-Indeholder information om biografens film.
+Film_genrer: Forbinder film med deres tilhørende genrer.
 
-Genrer
+Forestillinger: Indeholder biografens filmforestillinger med tidspunkt, sal og pris.
 
-Indeholder de forskellige filmgenrer.
+Sale: Indeholder biografens sale.
 
-Film_genrer
+Sæder: Indeholder sæderne i de forskellige sale.
 
-Forbinder film med deres tilhørende genrer.
+Kunder: Indeholder oplysninger om biografens kunder.
 
-Forestillinger
+Billetter: Indeholder de købte billetter og deres tilknytning til kunder, forestillinger og sæder.
 
-Indeholder biografens filmforestillinger med tidspunkt, sal og pris.
 
-Sale
 
-Indeholder biografens sale.
-
-Sæder
-
-Indeholder sæderne i de forskellige sale.
-
-Kunder
-
-Indeholder oplysninger om biografens kunder.
-
-Billetter
-
-Indeholder de købte billetter og deres tilknytning til kunder, forestillinger og sæder.
-
-Relationer mellem ressourcer
+9. Relationer mellem ressourcer
 
 Databasen indeholder følgende relationer:
 
@@ -193,3 +169,5 @@ En kunde kan købe flere billetter.
 En film kan have flere genrer, og en genre kan tilhøre flere film. Dette håndteres gennem junction-tabellen film_genrer.
 
 API'et anvender disse ressourcer til at håndtere biografens film, forestillinger, kunder og billetsalg.
+
+
