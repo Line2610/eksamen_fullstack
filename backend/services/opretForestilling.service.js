@@ -25,13 +25,6 @@ export async function opretForestilling(data) {
     throw new HTTPError(400, "Starttidspunkt skal være i fremtiden");
   }
 
-  // 4. Undersøg om billetprisen er gyldig
-  const pris = Number(data.pris);
-
-  if (!Number.isFinite(pris) || pris <= 0) {
-    throw new HTTPError(400, "Ugyldig billetpris");
-  }
-
   // 5. Beregn forestillingens sluttidspunkt
   const sluttidspunkt = new Date(starttidspunkt.getTime() + film.varighed_min * 60 * 1000);
 
