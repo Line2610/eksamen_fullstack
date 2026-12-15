@@ -2,10 +2,10 @@
 
 Gruppemedlemmer:
 
-Line Madsen 
+Line Madsen
 Github: Line2610
 
-Tamara Ujmajuridze 
+Tamara Ujmajuridze
 Github: Tamaraujma
 
 # Projekttype
@@ -69,15 +69,11 @@ http://localhost:5173
 
 Åbn URL'en i en browser for at tilgå frontenden.
 
-
-
 Frontenden kommunikerer med backenden via HTTP-requests til backendens API-endpoints.
 
 For at forbindelsen fungerer, skal backenden være startet, og frontendens requests skal pege på den korrekte backend-URL og port.
 
 Hvis backenden kører på http://localhost:3000, skal frontendens API-kald bruge denne adresse sammen med de relevante endpoints.
-
-
 
 Når både frontend og backend kører, kan der udvikles på frontenden. Ændringer i React-koden opdateres automatisk i browseren via Vites udviklingsserver.
 
@@ -85,40 +81,39 @@ Begge servere skal være startet i hver sin terminal under lokal udvikling.
 
 2. Komponenter og mappestruktur
 
-
 frontend/
 │
 ├── public/
 │
 ├── src/
-│   ├── components/
-│   │   ├── Sidebar.jsx
-│   │   ├── Header.jsx
-│   │   └── Layout.jsx
-│   │
-│   ├── pages/
-│   │   ├── Dashboard.jsx
-│   │   ├── Film.jsx
-│   │   ├── Forestillinger.jsx
-│   │   ├── Billetter.jsx
-│   │   ├── Kunder.jsx
-│   │   ├── Sale.jsx
-│   │   └── Genrer.jsx
-│   │
-│   ├── services/
-│   │   ├── filmService.js
-│   │   ├── forestillingService.js
-│   │   └── billetService.js
-│   │
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
+│ ├── components/
+│ │ ├── Sidebar.jsx
+│ │ ├── Header.jsx
+│ │ └── Layout.jsx
+│ │
+│ ├── pages/
+│ │ ├── Dashboard.jsx
+│ │ ├── Film.jsx
+│ │ ├── Forestillinger.jsx
+│ │ ├── Billetter.jsx
+│ │ ├── Kunder.jsx
+│ │ ├── Sale.jsx
+│ │ └── Genrer.jsx
+│ │
+│ ├── services/
+│ │ ├── filmService.js
+│ │ ├── forestillingService.js
+│ │ └── billetService.js
+│ │
+│ ├── App.jsx
+│ ├── main.jsx
+│ └── index.css
 │
 └── package.json
 
 3. Wireframes
 
-Wireframes findes under mappen docs. Her kan man se wireframes over alle sider for at få strukturen for frontenden. 
+Wireframes findes under mappen docs. Her kan man se wireframes over alle sider for at få strukturen for frontenden.
 
 ### Backend
 
@@ -126,13 +121,11 @@ Wireframes findes under mappen docs. Her kan man se wireframes over alle sider f
 
 For at kunne udvikle på backenden lokalt skal følgende være installeret:
 
-Node.js, npm, PostgreSQL, pgAdmin (til administration af databasen) og Git. 
+Node.js, npm, PostgreSQL, pgAdmin (til administration af databasen) og Git.
 
 Så skal man hente projektet og installer pakker.
 
 Start med at klone projektets GitHub repository. Åbn derefter terminalen i projektmappen, og naviger til backend-mappen med kommandoen: cd backend. npm install.
-
-
 
 2. Opret databasen
 
@@ -145,13 +138,11 @@ Højreklik på Databases, og vælg Create → Database.
 Giv databasen navnet biograf, og gem.
 
 Åbn den nye database, og brug Query Tool til at køre projektets SQL-filer:
+
 - 1.schema.sql
 - 2.seed.sql
 
 Kontrollér under Schemas → public → Tables, at tabellerne er oprettet korrekt.
-
-
-
 
 3. Opsætning af .env
 
@@ -167,18 +158,14 @@ DB_PASSWORD=DIN_ADGANGSKODE
 Erstat DIN_ADGANGSKODE med den adgangskode du har lavet på PostgreSQL.
 
 .env-filen indeholder lokale og personlige databaseoplysninger og må derfor ikke uploades til GitHub.
-Derfor laver man en .env.example, som indeholder de nødvendige variabler uden personlige adgangskoder. 
+Derfor laver man en .env.example, som indeholder de nødvendige variabler uden personlige adgangskoder.
 Denne fil kan bruges som udgangspunkt, når en ny udvikler skal opsætte projektet.
-
-
 
 4. Start backenden
 
-Når pakkerne er installeret, databasen er oprettet, og .env-filen er lavet, 
-kan backenden startes ved at skrive "npm run dev". 
+Når pakkerne er installeret, databasen er oprettet, og .env-filen er lavet,
+kan backenden startes ved at skrive "npm run dev".
 Backenden starter herefter lokalt og kan tilgås via porten 3000.
-
-
 
 5. Arkitektur og mappestruktur
 
@@ -203,15 +190,15 @@ DTOs: Bruges til at strukturere og forme data, der sendes mellem systemets lag.
 Den overordnede dataflow er:
 
 Frontend
-   ↓
+↓
 Routes
-   ↓
+↓
 Controllers
-   ↓
+↓
 Services
-   ↓
+↓
 Repositories
-   ↓
+↓
 PostgreSQL
 
 Ved funktioner, hvor der ikke er behov for forretningsregler, kan controlleren kommunikere direkte med repository.
@@ -223,39 +210,37 @@ Projektet er opdelt i fem hovedmapper, som hver har deres eget formål.
 biograf/
 │
 ├── api-test/
-│   └── Bruno endpoints og API-tests
+│ └── Bruno endpoints og API-tests
 │
 ├── backend/
-│   ├── controllers/
-│   ├── database/
-│   │   ├── schema.sql
-│   │   └── seed.sql
-│   ├── dtos/
-│   ├── errorhandling/
-│   ├── repositories/
-│   ├── routes/
-│   ├── services/
-│   ├── .env.example
-│   ├── app.js
-│   ├── db.js
-│   ├── package.json
-│   └── package-lock.json
+│ ├── controllers/
+│ ├── database/
+│ │ ├── schema.sql
+│ │ └── seed.sql
+│ ├── dtos/
+│ ├── errorhandling/
+│ ├── repositories/
+│ ├── routes/
+│ ├── services/
+│ ├── .env.example
+│ ├── app.js
+│ ├── db.js
+│ ├── package.json
+│ └── package-lock.json
 │
 ├── frontend/
-│   ├── public/
-│   ├── src/
-│   ├── index.html
-│   ├── package.json
-│   └── ...
+│ ├── public/
+│ ├── src/
+│ ├── index.html
+│ ├── package.json
+│ └── ...
 │
 ├── docs/
-│   ├── pseudokode/
-│   ├── wireframes/
-│   └── ER-diagram.pdf
+│ ├── pseudokode/
+│ ├── wireframes/
+│ └── ER-diagram.pdf
 │
 └── README.md
-
-
 
 7. Navngivning
 
@@ -271,12 +256,9 @@ Services navngives efter den handling, de udfører, eksempelvis opretForestillin
 
 Databasens tabeller navngives med små bogstaver og flertalsform, eksempelvis forestillinger og billetter.
 
-
-
 8. Ressourceoversigt
 
 API'et arbejder med følgende ressourcer:
-
 
 Film: Indeholder information om biografens film.
 
@@ -293,8 +275,6 @@ Sæder: Indeholder sæderne i de forskellige sale.
 Kunder: Indeholder oplysninger om biografens kunder.
 
 Billetter: Indeholder de købte billetter og deres tilknytning til kunder, forestillinger og sæder.
-
-
 
 9. Relationer mellem ressourcer
 
@@ -314,13 +294,11 @@ En film kan have flere genrer, og en genre kan tilhøre flere film. Dette håndt
 
 API'et anvender disse ressourcer til at håndtere biografens film, forestillinger, kunder og billetsalg.
 
-
 10. service funktioner
 
 De særlige servicefunktioner indeholder applikationens forretningslogik og håndterer regler, som ikke alene kan håndteres af databasens constraints.
 
 Pseudokode for servicefunktionerne findes i docs-mappen.
-
 
 11. API beskrivelser
 
@@ -330,80 +308,78 @@ Alle endpoints tilgås lokalt via `http://localhost:3000`.
 
 ### Forestillinger
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/forestillinger` | Henter alle forestillinger. |
-| GET | `/forestillinger/:id` | Henter en bestemt forestilling. |
-| POST | `/forestillinger` | Opretter en ny forestilling. |
-| PUT | `/forestillinger/:id` | Opdaterer en eksisterende forestilling. |
-| DELETE | `/forestillinger/:id` | Sletter en forestilling. |
+| Method | Route                 | Beskrivelse                             |
+| ------ | --------------------- | --------------------------------------- |
+| GET    | `/forestillinger`     | Henter alle forestillinger.             |
+| GET    | `/forestillinger/:id` | Henter en bestemt forestilling.         |
+| POST   | `/forestillinger`     | Opretter en ny forestilling.            |
+| PUT    | `/forestillinger/:id` | Opdaterer en eksisterende forestilling. |
+| DELETE | `/forestillinger/:id` | Sletter en forestilling.                |
 
 ### Billetter
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/billetter` | Henter alle billetter. |
-| GET | `/billetter/:id` | Henter en bestemt billet. |
-| POST | `/billetter` | Køber en billet. |
-| DELETE | `/billetter/:id` | Sletter en billet. |
+| Method | Route            | Beskrivelse               |
+| ------ | ---------------- | ------------------------- |
+| GET    | `/billetter`     | Henter alle billetter.    |
+| GET    | `/billetter/:id` | Henter en bestemt billet. |
+| POST   | `/billetter`     | Køber en billet.          |
+| DELETE | `/billetter/:id` | Sletter en billet.        |
 
 ### Film
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/film` | Henter alle film. |
-| GET | `/film/:id` | Henter en bestemt film. |
-| POST | `/film` | Opretter en ny film. |
-| PUT | `/film/:id` | Opdaterer en eksisterende film. |
-| DELETE | `/film/:id` | Sletter en film. |
+| Method | Route       | Beskrivelse                     |
+| ------ | ----------- | ------------------------------- |
+| GET    | `/film`     | Henter alle film.               |
+| GET    | `/film/:id` | Henter en bestemt film.         |
+| POST   | `/film`     | Opretter en ny film.            |
+| PUT    | `/film/:id` | Opdaterer en eksisterende film. |
+| DELETE | `/film/:id` | Sletter en film.                |
 
 ### Film_genrer
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/film-genrer` | Henter alle relationer mellem film og genrer. |
-| GET | `/film-genrer/film/:filmId` | Henter alle genrer tilknyttet en bestemt film. |
-| POST | `/film-genrer/film/:filmId` | Tilføjer en genre til en bestemt film. |
-| DELETE | `/film-genrer/film/:filmId/genre/:genreId` | Fjerner en genre fra en bestemt film. |
+| Method | Route                                      | Beskrivelse                                    |
+| ------ | ------------------------------------------ | ---------------------------------------------- |
+| GET    | `/film-genrer`                             | Henter alle relationer mellem film og genrer.  |
+| GET    | `/film-genrer/film/:filmId`                | Henter alle genrer tilknyttet en bestemt film. |
+| POST   | `/film-genrer/film/:filmId`                | Tilføjer en genre til en bestemt film.         |
+| DELETE | `/film-genrer/film/:filmId/genre/:genreId` | Fjerner en genre fra en bestemt film.          |
 
 ### Genrer
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/genrer` | Henter alle genrer. |
-| GET | `/genrer/:id` | Henter en bestemt genre. |
-| POST | `/genrer` | Opretter en ny genre. |
-| PUT | `/genrer/:id` | Opdaterer en eksisterende genre. |
-| DELETE | `/genrer/:id` | Sletter en genre. |
+| Method | Route         | Beskrivelse                      |
+| ------ | ------------- | -------------------------------- |
+| GET    | `/genrer`     | Henter alle genrer.              |
+| GET    | `/genrer/:id` | Henter en bestemt genre.         |
+| POST   | `/genrer`     | Opretter en ny genre.            |
+| PUT    | `/genrer/:id` | Opdaterer en eksisterende genre. |
+| DELETE | `/genrer/:id` | Sletter en genre.                |
 
 ### Kunder
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/kunder` | Henter alle kunder. |
-| GET | `/kunder/:id` | Henter en bestemt kunde. |
-| POST | `/kunder` | Opretter en ny kunde. |
-| PUT | `/kunder/:id` | Opdaterer en eksisterende kunde. |
-| DELETE | `/kunder/:id` | Sletter en kunde. |
+| Method | Route         | Beskrivelse                      |
+| ------ | ------------- | -------------------------------- |
+| GET    | `/kunder`     | Henter alle kunder.              |
+| GET    | `/kunder/:id` | Henter en bestemt kunde.         |
+| POST   | `/kunder`     | Opretter en ny kunde.            |
+| PUT    | `/kunder/:id` | Opdaterer en eksisterende kunde. |
+| DELETE | `/kunder/:id` | Sletter en kunde.                |
 
 ### Sæder
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/saeder` | Henter alle sæder. |
-| GET | `/saeder/:id` | Henter et bestemt sæde. |
-| GET | `/saeder/sal/:salId` | Henter alle sæder i en bestemt sal. |
+| Method | Route                | Beskrivelse                         |
+| ------ | -------------------- | ----------------------------------- |
+| GET    | `/saeder`            | Henter alle sæder.                  |
+| GET    | `/saeder/:id`        | Henter et bestemt sæde.             |
+| GET    | `/saeder/sal/:salId` | Henter alle sæder i en bestemt sal. |
 
 ### Sale
 
-| Method | Route | Beskrivelse |
-|---|---|---|
-| GET | `/sale` | Henter alle sale. |
-| GET | `/sale/:id` | Henter en bestemt sal. |
-| POST | `/sale` | Opretter en ny sal. |
-| PUT | `/sale/:id` | Opdaterer en eksisterende sal. |
-| DELETE | `/sale/:id` | Sletter en sal. |
-
+| Method | Route       | Beskrivelse                    |
+| ------ | ----------- | ------------------------------ |
+| GET    | `/sale`     | Henter alle sale.              |
+| GET    | `/sale/:id` | Henter en bestemt sal.         |
+| PUT    | `/sale/:id` | Opdaterer en eksisterende sal. |
+| DELETE | `/sale/:id` | Sletter en sal.                |
 
 ### Database
 
@@ -414,4 +390,3 @@ schema.sql – indeholder oprettelsen af databasens tabeller og relationer.
 seed.sql – indeholder projektets testdata.
 
 Databasens E/R-diagram findes i docs-mappen og viser tabeller, felter, datatyper, primærnøgler og fremmednøgler.
-
