@@ -1,10 +1,14 @@
 info:
-  name: billetter
+  name: Delete genre
   type: http
 
 http:
-  method: GET
-  url: http://localhost:3000/billetter
+  method: DELETE
+  url: http://localhost:3000/genrer/:id
+  params:
+    - name: id
+      value: ""
+      type: path
   auth: inherit
 
 settings:

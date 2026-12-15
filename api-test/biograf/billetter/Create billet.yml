@@ -1,0 +1,15 @@
+info:
+  name: Create billet
+  type: http
+
+http:
+  method: POST
+  url: " http://localhost:3000/billetter"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

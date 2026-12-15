@@ -1,0 +1,19 @@
+info:
+  name: Update forestillinger
+  type: http
+
+http:
+  method: PUT
+  url: " http://localhost:3000/forestillinger/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

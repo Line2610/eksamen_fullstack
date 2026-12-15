@@ -1,5 +1,4 @@
 info:
   name: billetter
   type: folder
-
-request: {}
+  seq: 1
