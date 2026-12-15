@@ -14,11 +14,6 @@ export async function getSalById(req, res) {
   res.status(200).json(sal);
 }
 
-export async function createSal(req, res) {
-  const sal = await saleRepository.createSal(req.body);
-  res.status(201).json(sal);
-}
-
 export async function updateSal(req, res) {
   const sal = await saleRepository.updateSal(req.params.id, req.body);
   if (!sal) {
