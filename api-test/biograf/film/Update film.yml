@@ -4,7 +4,7 @@ info:
   seq: 4
 
 http:
-  method: DELETE
+  method: PUT
   url: " http://localhost:3000/film/:id"
   params:
     - name: id
