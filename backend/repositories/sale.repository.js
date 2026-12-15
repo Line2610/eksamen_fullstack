@@ -1,4 +1,4 @@
-import { pool } from "../db.js";
+import pool from "../db.js";
 
 export async function getAllSale() {
   const result = await pool.query("SELECT * FROM sale ORDER BY id");
@@ -11,14 +11,6 @@ export async function getSalById(id) {
   if (result.rowCount === 0) {
     return null;
   }
-  return result.rows[0];
-}
-
-export async function createSal(data) {
-  const { navn, antal_raekker, saeder_pr_raekke } = data;
-
-  const result = await pool.query("INSERT INTO sale (navn, antal_raekker, saeder_pr_raekke) VALUES ($1, $2, $3) RETURNING *", [navn, antal_raekker, saeder_pr_raekke]);
-
   return result.rows[0];
 }
 

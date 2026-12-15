@@ -1,4 +1,4 @@
-import { pool } from "../config/db.js";
+import pool from "../db.js";
 
 export async function getAllFilms() {
   const result = await pool.query("SELECT * FROM film ORDER BY id");
@@ -15,16 +15,22 @@ export async function getFilmById(id) {
 }
 
 export async function createFilm(data) {
-  const { titel, varighed_min, aldersgraense, premiere, beskrivelse } = data;
+  const { titel, alder, beskrivelse, varighed_min, premiere } = data;
 
-  const result = await pool.query("INSERT INTO film (titel, varighed_min, aldersgraense, premiere, beskrivelse) VALUES ($1, $2, $3, $4, $5) RETURNING *", [titel, varighed_min, aldersgraense, premiere, beskrivelse]);
+  const result = await pool.query(
+    "INSERT INTO film (titel, alder, beskrivelse, varighed_min, premiere) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+    [titel, alder, beskrivelse, varighed_min, premiere],
+  );
   return result.rows[0];
 }
 
 export async function updateFilm(id, data) {
-  const { titel, varighed_min, aldersgraense, premiere, beskrivelse } = data;
+  const { titel, alder, beskrivelse, varighed_min, premiere } = data;
 
-  const result = await pool.query("UPDATE film SET titel = $1, varighed_min = $2, aldersgraense = $3, premiere = $4, beskrivelse = $5 WHERE id = $6 RETURNING *", [titel, varighed_min, aldersgraense, premiere, beskrivelse, id]);
+  const result = await pool.query(
+    "UPDATE film SET titel = $1, alder = $2, beskrivelse = $3, varighed_min = $4, premiere = $5 WHERE id = $6 RETURNING *",
+    [titel, alder, beskrivelse, varighed_min, premiere, id],
+  );
 
   if (result.rowCount === 0) {
     return null;

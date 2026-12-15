@@ -1,6 +1,7 @@
-import * as forestillingRepository from "../../repositories/forestillingRepository.js";
-import * as salRepository from "../../repositories/salRepository.js";
-import * as filmRepository from "../../repositories/filmRepository.js";
+import * as forestillingRepository from "../repositories/forestillinger.repository.js";
+import * as salRepository from "../repositories/sale.repository.js";
+import * as filmRepository from "../repositories/film.repository.js";
+import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function opretForestilling(data) {
   // 1. Undersøg om filmen findes
@@ -22,13 +23,6 @@ export async function opretForestilling(data) {
 
   if (Number.isNaN(starttidspunkt.getTime()) || starttidspunkt <= new Date()) {
     throw new HTTPError(400, "Starttidspunkt skal være i fremtiden");
-  }
-
-  // 4. Undersøg om billetprisen er gyldig
-  const pris = Number(data.pris);
-
-  if (!Number.isFinite(pris) || pris <= 0) {
-    throw new HTTPError(400, "Ugyldig billetpris");
   }
 
   // 5. Beregn forestillingens sluttidspunkt

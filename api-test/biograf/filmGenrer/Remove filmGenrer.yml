@@ -1,0 +1,22 @@
+info:
+  name: Remove filmGenrer
+  type: http
+
+http:
+  method: DELETE
+  url: http://localhost:3000/film-genrer/film/:filmId/genre/:genreId
+  params:
+    - name: filmId
+      value: ""
+      type: path
+    - name: genreId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

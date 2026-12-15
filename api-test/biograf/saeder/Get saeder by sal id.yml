@@ -1,0 +1,15 @@
+info:
+  name: Get saeder by sal id
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:3000/saeder/sal/salId
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

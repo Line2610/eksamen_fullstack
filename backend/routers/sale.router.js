@@ -5,7 +5,7 @@ const saleRouter = express.Router();
 
 saleRouter.get("/saleRouter", saleController.getAllSale);
 saleRouter.get("/saleRouter/:id", saleController.getSalById);
-saleRouter.put("/salRouter/:id", saleController.updateSal);
-saleRouter.delete("/salRouter/:id", saleController.deleteSal);
+saleRouter.put("/saleRouter/:id", saleController.updateSal);
+saleRouter.delete("/saleRouter/:id", saleController.deleteSal);
 
 export default saleRouter;
