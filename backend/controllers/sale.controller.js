@@ -21,16 +21,6 @@ export async function getSalById(req, res) {
   }
 }
 
-export async function createSal(req, res) {
-  try {
-    const createSal = await saleRepository.createSale(req.body);
-    res.status(201).json(createSal);
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ error: "Sal not created" });
-  }
-}
-
 export async function updateSal(req, res) {
   try {
     const updateSal = await saleRepository.updateSale(req.params.id, req.body);
