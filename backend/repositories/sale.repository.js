@@ -14,14 +14,6 @@ export async function getSalById(id) {
   return result.rows[0];
 }
 
-export async function createSal(data) {
-  const { navn, antal_raekker, saeder_pr_raekke } = data;
-
-  const result = await pool.query("INSERT INTO sale (navn, antal_raekker, saeder_pr_raekke) VALUES ($1, $2, $3) RETURNING *", [navn, antal_raekker, saeder_pr_raekke]);
-
-  return result.rows[0];
-}
-
 export async function updateSal(id, data) {
   const { navn, antal_raekker, saeder_pr_raekke } = data;
 
