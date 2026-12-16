@@ -8,13 +8,7 @@ function App() {
   return (
     <div style={{ display: "flex", minHeight: "100vh" }}>
       <Sidebar activePage={activePage} onPageChange={setActivePage} />
-      <main style={{ flex: 1, padding: "24px" }}>
-        {activePage === "films" ? (
-          <FilmOgGenrer />
-        ) : (
-          <p>Vælg en side i menuen.</p>
-        )}
-      </main>
+      <main style={{ flex: 1, padding: "24px" }}>{activePage === "films" && <FilmOgGenrer />}</main>
     </div>
   );
 }
