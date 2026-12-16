@@ -23,6 +23,7 @@ function Filmoversigt() {
       });
   }, []);
 
+
   async function handleSlet(filmen) {
     if (!window.confirm(`Vil du slette "${filmen.titel}"?`)) return;
 
@@ -36,10 +37,11 @@ function Filmoversigt() {
   }
 
   if (loading) return <p>Henter film...</p>;
-
+  
   return (
     <div>
       <h1>Film og genrer</h1>
+
 
       {error && <p style={{ color: "#ff6b6b" }}>Fejl: {error}</p>}
 

@@ -1,4 +1,4 @@
-export default function Sidebar() {
+export default function Sidebar({ activePage, onPageChange }) {
   return (
     <>
       <aside className="sidebar">
@@ -12,20 +12,21 @@ export default function Sidebar() {
               </a>
             </li>
             <li>
+              <a href="Forestillinger">
+                <span>Forestillinger</span>
+              </a>
+            </li>
+            <li>
               <a href="Billetter">
                 <span>Billetter</span>
               </a>
             </li>
             <li>
-              <a href="FilmOgGenrer">
-                <span>Film og genrer</span>
-              </a>
+              <button className={`sidebar-link${activePage === "films" ? " active" : ""}`} type="button" onClick={() => onPageChange("films")} aria-current={activePage === "films" ? "page" : undefined}>
+                <span>Filmoversigt</span>
+              </button>
             </li>
-            <li>
-              <a href="Kunder">
-                <span>Kunder</span>
-              </a>
-            </li>
+
             <li>
               <a className="active" href="Sale" aria-current="page">
                 <span>Sale</span>
@@ -67,8 +68,27 @@ export default function Sidebar() {
           text-decoration: none;
         }
 
+        .sidebar-nav .sidebar-link {
+          box-sizing: border-box;
+          width: 100%;
+          border: 0;
+          background: transparent;
+          text-align: left;
+          cursor: pointer;
+          display: block;
+          margin-bottom: 8px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          color: #aab4c7;
+          font: inherit;
+          font-size: 18px;
+        }
+
         .sidebar-nav a:hover,
-        .sidebar-nav a:focus-visible {
+        .sidebar-nav a:focus-visible,
+        .sidebar-nav .sidebar-link:hover,
+        .sidebar-nav .sidebar-link:focus-visible,
+        .sidebar-nav .sidebar-link.active {
           background: #252c40;
         }
 
