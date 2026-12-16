@@ -1,4 +1,4 @@
-import { API_BASE, handleResponse } from "./api.js";
+import { API_BASE, handleResponse } from "./api.jsx";
 
 // Hent alle genrer: [{ id, navn }]
 export async function hentAlleGenrer() {

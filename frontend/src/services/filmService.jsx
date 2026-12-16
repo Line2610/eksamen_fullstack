@@ -1,4 +1,4 @@
-import { API_BASE, handleResponse } from "./api.js";
+import { API_BASE, handleResponse } from "./api.jsx";
 import { hentAlleGenrer, hentAlleFilmGenrer } from "./genreService.jsx";
 
 const API_URL = `${API_BASE}/film`;
