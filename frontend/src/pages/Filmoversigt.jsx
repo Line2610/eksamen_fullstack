@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { hentAlleFilm } from "../services/filmService.jsx";
+import { hentAlleFilmMedGenrer, sletFilm } from "../services/filmService.jsx";
+
+function formaterDato(dato) {
+  return new Date(dato).toLocaleDateString("da-DK");
+}
 
 function Filmoversigt() {
   const [film, setFilm] = useState([]);
@@ -7,7 +11,7 @@ function Filmoversigt() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    hentAlleFilm()
+    hentAlleFilmMedGenrer()
       .then((data) => {
         setFilm(data);
       })
@@ -19,13 +23,27 @@ function Filmoversigt() {
       });
   }, []);
 
+
+  async function handleSlet(filmen) {
+    if (!window.confirm(`Vil du slette "${filmen.titel}"?`)) return;
+
+    try {
+      await sletFilm(filmen.id);
+      setFilm((nuvaerende) => nuvaerende.filter((f) => f.id !== filmen.id));
+      setError(null);
+    } catch (error) {
+      setError(error.message);
+    }
+  }
+
   if (loading) return <p>Henter film...</p>;
-
-  if (error) return <p>Fejl: {error}</p>;
-
+  
   return (
     <div>
       <h1>Film og genrer</h1>
+
+
+      {error && <p style={{ color: "#ff6b6b" }}>Fejl: {error}</p>}
 
       <table>
         <thead>
@@ -40,16 +58,16 @@ function Filmoversigt() {
         </thead>
 
         <tbody>
-          {film.map((film) => (
-            <tr key={film.film_id}>
-              <td>{film.titel}</td>
-              <td>{film.genrer?.join(", ")}</td>
-              <td>{film.alder}</td>
-              <td>{film.varighed} min</td>
-              <td>{film.premiere}</td>
+          {film.map((filmen) => (
+            <tr key={filmen.id}>
+              <td>{filmen.titel}</td>
+              <td>{filmen.genrer.join(", ")}</td>
+              <td>{filmen.alder}</td>
+              <td>{filmen.varighed_min} min</td>
+              <td>{formaterDato(filmen.premiere)}</td>
               <td>
                 <button>Rediger</button>
-                <button>Slet</button>
+                <button onClick={() => handleSlet(filmen)}>Slet</button>
               </td>
             </tr>
           ))}
