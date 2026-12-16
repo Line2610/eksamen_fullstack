@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { hentAlleFilm } from "../services/filmService.jsx";
 
-function Film() {
+function FilmOgGenrer() {
   const [film, setFilm] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -58,4 +58,5 @@ function Film() {
     </div>
   );
 }
-export default Film;
+
+export default FilmOgGenrer;
