@@ -12,20 +12,21 @@ export default function Sidebar({ activePage, onPageChange }) {
               </a>
             </li>
             <li>
+              <a href="Forestillinger">
+                <span>Forestillinger</span>
+              </a>
+            </li>
+            <li>
               <a href="Billetter">
                 <span>Billetter</span>
               </a>
             </li>
             <li>
               <button className={`sidebar-link${activePage === "films" ? " active" : ""}`} type="button" onClick={() => onPageChange("films")} aria-current={activePage === "films" ? "page" : undefined}>
-                <span>Film og genrer</span>
+                <span>Filmoversigt</span>
               </button>
             </li>
-            <li>
-              <a href="Kunder">
-                <span>Kunder</span>
-              </a>
-            </li>
+
             <li>
               <a className="active" href="Sale" aria-current="page">
                 <span>Sale</span>
