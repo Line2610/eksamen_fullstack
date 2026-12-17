@@ -38,6 +38,5 @@ export async function opretForestilling(data) {
   // 7. Opret forestillingen
   return await forestillingRepository.createForestillinger({
     ...data,
-    pris,
   });
 }
