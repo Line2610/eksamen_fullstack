@@ -1,62 +1,99 @@
-import { useEffect, useState } from "react";
-import { hentAlleForestillinger } from "../services/forestillingService.jsx";
+import { useState, useEffect } from "react";
+import { hentAlleForestillinger } from "../services/forestillingService";
+import { hentAlleSale } from "../services/saleService";
 
-function formaterTidspunkt(tidspunkt) {
-  return new Date(tidspunkt).toLocaleString("da-DK", {
-    dateStyle: "short",
-    timeStyle: "short",
-  });
-}
-
-function Forestillinger() {
+export default function Forestillinger() {
   const [forestillinger, setForestillinger] = useState([]);
+  const [sale, setSale] = useState([]);
+  const [valgtDato, setValgtDato] = useState(new Date().toLocaleDateString("en-CA"));
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
+  // Hent forestillinger og sale fra backend
   useEffect(() => {
-    hentAlleForestillinger()
-      .then((data) => {
-        setForestillinger(data);
-      })
-      .catch((error) => {
+    async function hentData() {
+      try {
+        const [forestillingsData, salData] = await Promise.all([hentAlleForestillinger(), hentAlleSale()]);
+
+        setForestillinger(forestillingsData);
+        setSale(salData);
+      } catch (error) {
         setError(error.message);
-      })
-      .finally(() => {
+      } finally {
         setLoading(false);
-      });
+      }
+    }
+
+    hentData();
   }, []);
 
-  if (loading) return <p>Henter forestillinger...</p>;
+  // Filtrer forestillinger efter valgt dato
+  const filtreredeForestillinger = forestillinger.filter((forestilling) => {
+    const dato = new Date(forestilling.starttidspunkt).toLocaleDateString("en-CA");
+
+    return dato === valgtDato;
+  });
+
+  // Vis start- og sluttidspunkt
+  function visTidspunkt(forestilling) {
+    const start = new Date(forestilling.starttidspunkt);
+
+    const slut = new Date(start.getTime() + forestilling.varighed_min * 60000);
+
+    const formatTid = (dato) =>
+      dato.toLocaleTimeString("da-DK", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+
+    return `${formatTid(start)} - ${formatTid(slut)}`;
+  }
+
+  if (loading) {
+    return <p>Henter forestillinger...</p>;
+  }
+
+  if (error) {
+    return <p>Der opstod en fejl: {error}</p>;
+  }
 
   return (
-    <div>
+    <section>
       <h1>Forestillinger</h1>
 
-      {error && <p style={{ color: "#ff6b6b" }}>Fejl: {error}</p>}
+      <div className="dato-vaelger">
+        <label htmlFor="dato">Vælg dato:</label>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Film</th>
-            <th>Sal</th>
-            <th>Starttidspunkt</th>
-            <th>Pris</th>
-          </tr>
-        </thead>
+        <input type="date" id="dato" value={valgtDato} onChange={(e) => setValgtDato(e.target.value)} />
+      </div>
 
-        <tbody>
-          {forestillinger.map((forestilling) => (
-            <tr key={forestilling.id}>
-              <td>{forestilling.titel}</td>
-              <td>{forestilling.sal_navn}</td>
-              <td>{formaterTidspunkt(forestilling.starttidspunkt)}</td>
-              <td>{Number(forestilling.pris).toFixed(2)} kr.</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+      <div className="sale-oversigt">
+        {sale.map((sal) => {
+          const salensForestillinger = filtreredeForestillinger.filter((forestilling) => forestilling.sal_id === sal.id);
+
+          return (
+            <div className="sal" key={sal.id}>
+              <h2>Sal {sal.sal_nr}</h2>
+
+              {salensForestillinger.length === 0 ? (
+                <p>Ingen forestillinger denne dag.</p>
+              ) : (
+                <div className="forestilling-liste">
+                  {salensForestillinger.map((forestilling) => (
+                    <div className="forestilling-kort" key={forestilling.id}>
+                      <h3>{forestilling.titel}</h3>
+
+                      <p>{visTidspunkt(forestilling)}</p>
+
+                      <p>{forestilling.pris} kr.</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
-
-export default Forestillinger;
