@@ -9,6 +9,12 @@ export default function Sidebar() {
         <nav>
           <ul className="sidebar-nav">
             <li>
+              <NavLink to="/dashboard">
+                <span>Dashboard</span>
+              </NavLink>
+            </li>
+
+            <li>
               <NavLink to="/film">
                 <span>Filmoversigt</span>
               </NavLink>
@@ -32,11 +38,6 @@ export default function Sidebar() {
               </NavLink>
             </li>
 
-            <li>
-              <NavLink to="/dashboard">
-                <span>Dashboard</span>
-              </NavLink>
-            </li>
           </ul>
         </nav>
       </aside>

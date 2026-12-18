@@ -17,6 +17,16 @@ export default function Forestillinger() {
 
         setForestillinger(forestillingsData);
         setSale(salData);
+
+        const datoer = [...new Set(
+          forestillingsData.map((forestilling) =>
+            new Date(forestilling.starttidspunkt).toLocaleDateString("en-CA"),
+          ),
+        )].sort();
+        const idag = new Date().toLocaleDateString("en-CA");
+        if (datoer.length > 0 && !datoer.includes(idag)) {
+          setValgtDato(datoer[0]);
+        }
       } catch (error) {
         setError(error.message);
       } finally {
@@ -73,7 +83,7 @@ export default function Forestillinger() {
 
           return (
             <div className="sal" key={sal.id}>
-              <h2>Sal {sal.sal_nr}</h2>
+              <h2>{sal.navn}</h2>
 
               {salensForestillinger.length === 0 ? (
                 <p>Ingen forestillinger denne dag.</p>
@@ -84,8 +94,6 @@ export default function Forestillinger() {
                       <h3>{forestilling.titel}</h3>
 
                       <p>{visTidspunkt(forestilling)}</p>
-
-                      <p>{forestilling.pris} kr.</p>
                     </div>
                   ))}
                 </div>

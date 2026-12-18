@@ -1,7 +1,7 @@
 import pool from "../db.js";
 
 export async function getAllForestillinger() {
-  const result = await pool.query(`SELECT forestillinger.id, forestillinger.film_id, film.titel, forestillinger.sal_id, sale.navn AS sal_navn,
+  const result = await pool.query(`SELECT forestillinger.id, forestillinger.film_id, film.titel, film.varighed_min, forestillinger.sal_id, sale.navn AS sal_navn,
             forestillinger.starttidspunkt, forestillinger.pris
      FROM forestillinger
      JOIN film ON film.id = forestillinger.film_id
@@ -12,7 +12,7 @@ export async function getAllForestillinger() {
 
 export async function getForestillingerById(id) {
   const result = await pool.query(
-    `SELECT forestillinger.id, forestillinger.film_id, film.titel, forestillinger.sal_id, sale.navn AS sal_navn,
+    `SELECT forestillinger.id, forestillinger.film_id, film.titel, film.varighed_min, forestillinger.sal_id, sale.navn AS sal_navn,
             forestillinger.starttidspunkt, forestillinger.pris
      FROM forestillinger
      JOIN film ON film.id = forestillinger.film_id
