@@ -13,6 +13,7 @@ function App() {
           <Route path="film" element={<Filmoversigt />} />
           <Route path="forestillinger" element={<Forestillinger />} />
           <Route path="dashboard" element={<Dashboard />} />
+
         </Route>
       </Routes>
     </BrowserRouter>
