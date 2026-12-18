@@ -8,7 +8,6 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Sidebar />}>
-          <Route index element={<Navigate to="/film" replace />} />
           <Route path="film" element={<Filmoversigt />} />
           <Route path="forestillinger" element={<Forestillinger />} />
         </Route>
