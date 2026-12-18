@@ -1,61 +1,52 @@
 import { NavLink, Outlet } from "react-router-dom";
-
+import { MdLocalMovies } from "react-icons/md";
 
 export default function Sidebar() {
- return (
-   <div className="app-layout">
-     <aside className="sidebar">
-       <h2 className="sidebar-title">Administration</h2>
+  return (
+    <div className="app-layout">
+      <aside className="sidebar">
+        <h2 className="sidebar-title">Biograf administration</h2>
 
+        <nav>
+          <ul className="sidebar-nav">
+            <li>
+              <NavLink to="/dashboard">
+                <span>Dashboard</span>
+              </NavLink>
+            </li>
 
-       <nav>
-         <ul className="sidebar-nav">
-           <li>
-             <NavLink to="/dashboard">
-               <span>Dashboard</span>
-             </NavLink>
-           </li>
+            <li>
+              <NavLink to="/film">
+                <span>Filmoversigt</span>
+              </NavLink>
+            </li>
 
+            <li>
+              <NavLink to="/forestillinger">
+                <span>Forestillinger</span>
+              </NavLink>
+            </li>
 
-           <li>
-             <NavLink to="/film">
-               <span>Filmoversigt</span>
-             </NavLink>
-           </li>
+            <li>
+              <NavLink to="/billetter">
+                <span>Billetter</span>
+              </NavLink>
+            </li>
 
+            <li>
+              <NavLink to="/sale">
+                <span>Sale</span>
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+      </aside>
 
-           <li>
-             <NavLink to="/forestillinger">
-               <span>Forestillinger</span>
-             </NavLink>
-           </li>
+      <main className="main-content">
+        <Outlet />
+      </main>
 
-
-           <li>
-             <NavLink to="/billetter">
-               <span>Billetter</span>
-             </NavLink>
-           </li>
-
-
-           <li>
-             <NavLink to="/sale">
-               <span>Sale</span>
-             </NavLink>
-           </li>
-
-
-         </ul>
-       </nav>
-     </aside>
-
-
-     <main className="main-content">
-       <Outlet />
-     </main>
-
-
-     <style>{`
+      <style>{`
        .app-layout {
          display: flex;
          min-height: 100vh;
@@ -117,7 +108,6 @@ export default function Sidebar() {
          min-width: 0;
        }
      `}</style>
-   </div>
- );
+    </div>
+  );
 }
-
