@@ -176,10 +176,10 @@ export default function Dashboard() {
 
       <style>{`
         .dashboard h1 {
-          margin: 0;
-          color: #eef0f5;
-          font-size: 34px;
-          line-height: 1.2;
+           margin: 0;
+            color: #f3f4f6;
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.15;
         }
 
         .dashboard-intro {
