@@ -1,61 +1,61 @@
 import { NavLink, Outlet } from "react-router-dom";
-
+import { LuLayoutDashboard } from "react-icons/lu";
+import { BiMovie } from "react-icons/bi";
+import { MdOutlinePeople } from "react-icons/md";
+import { BsTicketPerforatedFill } from "react-icons/bs";
+import { GiTheater } from "react-icons/gi";
 
 export default function Sidebar() {
- return (
-   <div className="app-layout">
-     <aside className="sidebar">
-       <h2 className="sidebar-title">Administration</h2>
+  return (
+    <div className="app-layout">
+      <aside className="sidebar">
+        <h2 className="sidebar-title">Administration</h2>
 
+        <nav>
+          <ul className="sidebar-nav">
+            <li>
+              <NavLink to="/dashboard">
+                <LuLayoutDashboard className="sidebar-icon" aria-hidden="true" />
+                <span>Dashboard</span>
+              </NavLink>
+            </li>
 
-       <nav>
-         <ul className="sidebar-nav">
-           <li>
-             <NavLink to="/dashboard">
-               <span>Dashboard</span>
-             </NavLink>
-           </li>
+            <li>
+              <NavLink to="/film">
+                <BiMovie className="sidebar-icon" aria-hidden="true" />
+                <span>Filmoversigt</span>
+              </NavLink>
+            </li>
 
+            <li>
+              <NavLink to="/forestillinger">
+                <MdOutlinePeople className="sidebar-icon" aria-hidden="true" />
+                <span>Forestillinger</span>
+              </NavLink>
+            </li>
 
-           <li>
-             <NavLink to="/film">
-               <span>Filmoversigt</span>
-             </NavLink>
-           </li>
+            <li>
+              <NavLink to="/billetter">
+                <BsTicketPerforatedFill className="sidebar-icon" aria-hidden="true" />
+                <span>Billetter</span>
+              </NavLink>
+            </li>
 
+            <li>
+              <NavLink to="/sale">
+                <GiTheater className="sidebar-icon" aria-hidden="true" />
+                <span>Sale</span>
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+      </aside>
 
-           <li>
-             <NavLink to="/forestillinger">
-               <span>Forestillinger</span>
-             </NavLink>
-           </li>
+      <main className="main-content">
+        <Outlet />
+      </main>
 
-
-           <li>
-             <NavLink to="/billetter">
-               <span>Billetter</span>
-             </NavLink>
-           </li>
-
-
-           <li>
-             <NavLink to="/sale">
-               <span>Sale</span>
-             </NavLink>
-           </li>
-
-
-         </ul>
-       </nav>
-     </aside>
-
-
-     <main className="main-content">
-       <Outlet />
-     </main>
-
-
-     <style>{`
+      <style>{`
        .app-layout {
          display: flex;
          min-height: 100vh;
@@ -89,13 +89,21 @@ export default function Sidebar() {
 
 
        .sidebar-nav a {
-         display: block;
+         display: flex;
+         align-items: center;
+         gap: 12px;
          margin-bottom: 8px;
          padding: 14px 12px;
          border-radius: 10px;
          color: #aab4c7;
          font-size: 18px;
          text-decoration: none;
+       }
+
+       .sidebar-icon {
+         flex-shrink: 0;
+         width: 20px;
+         font-size: 18px;
        }
 
 
@@ -117,7 +125,6 @@ export default function Sidebar() {
          min-width: 0;
        }
      `}</style>
-   </div>
- );
+    </div>
+  );
 }
-
