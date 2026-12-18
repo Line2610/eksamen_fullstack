@@ -42,9 +42,8 @@ export default function Sidebar() {
             </li>
 
             <li>
-              <NavLink to="/sale">
-                <GiTheater className="sidebar-icon" aria-hidden="true" />
-                <span>Sale</span>
+              <NavLink to="/dashboard">
+                <span>Dashboard</span>
               </NavLink>
             </li>
           </ul>
