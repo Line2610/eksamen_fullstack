@@ -1,10 +1,11 @@
 info:
   name: "Delete billet "
   type: http
+  seq: 1
 
 http:
   method: DELETE
-  url: " http://localhost:3000/billetter/:id"
+  url: http://localhost:3000/billetter/:id
   params:
     - name: id
       value: ""

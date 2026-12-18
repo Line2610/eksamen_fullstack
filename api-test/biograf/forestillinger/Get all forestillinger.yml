@@ -1,10 +1,11 @@
 info:
   name: Get all forestillinger
   type: http
+  seq: 1
 
 http:
   method: GET
-  url: " http://localhost:3000/forestillinger"
+  url: http://localhost:3000/forestillinger
   auth: inherit
 
 settings:
