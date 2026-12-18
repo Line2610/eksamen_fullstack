@@ -12,9 +12,14 @@ export default function Sidebar({ activePage, onPageChange }) {
               </a>
             </li>
             <li>
-              <a href="Forestillinger">
+              <button
+                className={`sidebar-link${activePage === "forestillinger" ? " active" : ""}`}
+                type="button"
+                aria-current={activePage === "forestillinger" ? "page" : undefined}
+                onClick={() => onPageChange("forestillinger")}
+              >
                 <span>Forestillinger</span>
-              </a>
+              </button>
             </li>
             <li>
               <a href="Billetter">
@@ -70,18 +75,18 @@ export default function Sidebar({ activePage, onPageChange }) {
 
         .sidebar-nav .sidebar-link {
           box-sizing: border-box;
-          width: 100%;
-          border: 0;
-          background: transparent;
-          text-align: left;
-          cursor: pointer;
           display: block;
+          width: 100%;
           margin-bottom: 8px;
-          padding: 14px 12px;
+          border: 0;
           border-radius: 10px;
+          padding: 14px 12px;
+          background: transparent;
           color: #aab4c7;
           font: inherit;
           font-size: 18px;
+          text-align: left;
+          cursor: pointer;
         }
 
         .sidebar-nav a:hover,

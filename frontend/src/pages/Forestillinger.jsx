@@ -17,6 +17,16 @@ export default function Forestillinger() {
 
         setForestillinger(forestillingsData);
         setSale(salData);
+
+        const datoer = [...new Set(
+          forestillingsData.map((forestilling) =>
+            new Date(forestilling.starttidspunkt).toLocaleDateString("en-CA"),
+          ),
+        )].sort();
+        const datoIdag = new Date().toLocaleDateString("en-CA");
+        if (datoer.length > 0 && !datoer.includes(datoIdag)) {
+          setValgtDato(datoer[0]);
+        }
       } catch (error) {
         setError(error.message);
       } finally {
@@ -37,14 +47,17 @@ export default function Forestillinger() {
   // Vis start- og sluttidspunkt
   function visTidspunkt(forestilling) {
     const start = new Date(forestilling.starttidspunkt);
-
-    const slut = new Date(start.getTime() + forestilling.varighed_min * 60000);
-
     const formatTid = (dato) =>
       dato.toLocaleTimeString("da-DK", {
         hour: "2-digit",
         minute: "2-digit",
       });
+
+    if (!Number.isFinite(Number(forestilling.varighed_min))) {
+      return formatTid(start);
+    }
+
+    const slut = new Date(start.getTime() + Number(forestilling.varighed_min) * 60000);
 
     return `${formatTid(start)} - ${formatTid(slut)}`;
   }
@@ -58,14 +71,16 @@ export default function Forestillinger() {
   }
 
   return (
-    <section>
-      <h1>Forestillinger</h1>
+    <section className="forestillinger-page">
+      <header className="forestillinger-header">
+        <h1>Forestillinger</h1>
 
-      <div className="dato-vaelger">
-        <label htmlFor="dato">Vælg dato:</label>
+        <div className="dato-vaelger">
+          <label htmlFor="dato">Vælg dato:</label>
 
-        <input type="date" id="dato" value={valgtDato} onChange={(e) => setValgtDato(e.target.value)} />
-      </div>
+          <input type="date" id="dato" value={valgtDato} onChange={(e) => setValgtDato(e.target.value)} />
+        </div>
+      </header>
 
       <div className="sale-oversigt">
         {sale.map((sal) => {
@@ -73,7 +88,7 @@ export default function Forestillinger() {
 
           return (
             <div className="sal" key={sal.id}>
-              <h2>Sal {sal.sal_nr}</h2>
+              <h2>{sal.navn || `Sal ${sal.sal_nr}`}</h2>
 
               {salensForestillinger.length === 0 ? (
                 <p>Ingen forestillinger denne dag.</p>
@@ -84,8 +99,6 @@ export default function Forestillinger() {
                       <h3>{forestilling.titel}</h3>
 
                       <p>{visTidspunkt(forestilling)}</p>
-
-                      <p>{forestilling.pris} kr.</p>
                     </div>
                   ))}
                 </div>
