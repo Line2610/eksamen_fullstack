@@ -21,6 +21,12 @@ body {
   min-height: 100vh;
 }
 
+
+.forestillinger-page {
+  color: #aab4c7;
+}
+
+
 .film-page {
   color: #aab4c7;
 }
@@ -43,6 +49,28 @@ body {
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.15;
 }
+
+.forestillinger-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.dato-vaelger {
+  display: grid;
+  gap: 6px;
+  color: #d3d8e2;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dato-vaelger input {
+  min-height: 44px;
+  border: 1px solid #3b4252;
+  border-radius: 9px;
+  padding: 8px 12px;
 
 .film-page-header p {
   margin: 10px 0 0;
@@ -68,6 +96,64 @@ body {
   font: inherit;
 }
 
+
+.sale-oversigt {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sal {
+  min-width: 0;
+  border: 1px solid #3b4252;
+  border-radius: 12px;
+  padding: 18px;
+  background: #1d2029;
+}
+
+.sal h2 {
+  margin: 0 0 14px;
+  color: #f3f4f6;
+  font-size: 20px;
+}
+
+.sal > p {
+  margin: 0;
+}
+
+.forestilling-liste {
+  display: grid;
+  gap: 10px;
+}
+
+.forestilling-kort {
+  border: 1px solid #343a47;
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: #252a36;
+}
+
+.forestilling-kort h3 {
+  margin: 0 0 6px;
+  color: #f3f4f6;
+  font-size: 17px;
+}
+
+.forestilling-kort p {
+  margin: 3px 0 0;
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .forestillinger-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sale-oversigt {
+    grid-template-columns: 1fr;
+
+    
 .film-toolbar select {
   min-width: 165px;
   appearance: none;
