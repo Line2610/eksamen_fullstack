@@ -1,6 +1,7 @@
 info:
   name: Get all kunder
   type: http
+  seq: 1
 
 http:
   method: GET

@@ -1,10 +1,11 @@
 info:
   name: Create billet
   type: http
+  seq: 1
 
 http:
   method: POST
-  url: " http://localhost:3000/billetter"
+  url: http://localhost:3000/billetter
   auth: inherit
 
 settings:
