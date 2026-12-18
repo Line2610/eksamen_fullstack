@@ -9,7 +9,7 @@ export default function Sidebar() {
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <h2 className="sidebar-title">Administration</h2>
+        <h2 className="sidebar-title">Biograf adminstation</h2>
 
         <nav>
           <ul className="sidebar-nav">
