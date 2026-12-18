@@ -4,6 +4,9 @@ import { hentAlleFilm } from "../services/filmService.jsx";
 import { hentAlleForestillinger } from "../services/forestillingService.jsx";
 import { hentAlleSale } from "../services/saleService.jsx";
 import { API_BASE, handleResponse } from "../services/api.jsx";
+import { FaArrowRight, FaPlus, FaTicketAlt } from "react-icons/fa";
+import { LuCalendarPlus } from "react-icons/lu";
+import { SiGoogleclassroom } from "react-icons/si";
 
 async function hentListe(endpoint) {
   const response = await fetch(`${API_BASE}/${endpoint}`);
@@ -28,13 +31,7 @@ export default function Dashboard() {
   useEffect(() => {
     async function hentDashboard() {
       try {
-        const [film, forestillinger, billetter, kunder, sale] = await Promise.all([
-          hentAlleFilm(),
-          hentAlleForestillinger(),
-          hentListe("billetter"),
-          hentListe("kunder"),
-          hentAlleSale(),
-        ]);
+        const [film, forestillinger, billetter, kunder, sale] = await Promise.all([hentAlleFilm(), hentAlleForestillinger(), hentListe("billetter"), hentListe("kunder"), hentAlleSale()]);
 
         const nu = new Date();
         const kommendeForestillinger = forestillinger
@@ -97,36 +94,52 @@ export default function Dashboard() {
         <h2>Hurtige genveje</h2>
         <div className="dashboard-shortcuts">
           <Link className="dashboard-shortcut" to="/film">
-            <span className="shortcut-icon">+</span>
+            <span className="shortcut-icon">
+              <FaPlus aria-hidden="true" />
+            </span>
             <span className="shortcut-text">
               <strong>Opret film</strong>
               <small>Tilføj en ny film</small>
             </span>
-            <span className="shortcut-arrow">→</span>
+            <span className="shortcut-arrow">
+              <FaArrowRight aria-hidden="true" />
+            </span>
           </Link>
           <Link className="dashboard-shortcut" to="/forestillinger">
-            <span className="shortcut-icon">▦</span>
+            <span className="shortcut-icon">
+              <LuCalendarPlus aria-hidden="true" />
+            </span>
             <span className="shortcut-text">
               <strong>Opret forestilling</strong>
               <small>Planlæg en visning</small>
             </span>
-            <span className="shortcut-arrow">→</span>
+            <span className="shortcut-arrow">
+              <FaArrowRight aria-hidden="true" />
+            </span>
           </Link>
           <Link className="dashboard-shortcut" to="/forestillinger">
-            <span className="shortcut-icon">▤</span>
+            <span className="shortcut-icon">
+              <FaTicketAlt aria-hidden="true" />
+            </span>
             <span className="shortcut-text">
               <strong>Registrer billetsalg</strong>
               <small>Opret et billetkøb</small>
             </span>
-            <span className="shortcut-arrow">→</span>
+            <span className="shortcut-arrow">
+              <FaArrowRight aria-hidden="true" />
+            </span>
           </Link>
           <Link className="dashboard-shortcut" to="/sale">
-            <span className="shortcut-icon">▣</span>
+            <span className="shortcut-icon">
+              <SiGoogleclassroom aria-hidden="true" />
+            </span>
             <span className="shortcut-text">
               <strong>Sale</strong>
               <small>Administrer biografens sale</small>
             </span>
-            <span className="shortcut-arrow">→</span>
+            <span className="shortcut-arrow">
+              <FaArrowRight aria-hidden="true" />
+            </span>
           </Link>
         </div>
       </section>
