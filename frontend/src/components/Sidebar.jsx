@@ -12,6 +12,16 @@ export default function Sidebar({ activePage, onPageChange }) {
               </a>
             </li>
             <li>
+              <a href="Forestillinger">
+                <span>Forestillinger</span>
+              </a>
+            </li>
+            <li>
+              <a href="Forestillinger">
+                <span>Forestillinger</span>
+              </a>
+            </li>
+            <li>
               <a href="Billetter">
                 <span>Billetter</span>
               </a>
@@ -31,6 +41,7 @@ export default function Sidebar({ activePage, onPageChange }) {
                 <span>Kunder</span>
               </a>
             </li>
+
             <li>
               <a className="active" href="Sale" aria-current="page">
                 <span>Sale</span>
