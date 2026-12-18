@@ -27,12 +27,6 @@ export default function Sidebar() {
             </li>
 
             <li>
-              <NavLink to="/sale">
-                <span>Sale</span>
-              </NavLink>
-            </li>
-
-            <li>
               <NavLink to="/dashboard">
                 <span>Dashboard</span>
               </NavLink>
