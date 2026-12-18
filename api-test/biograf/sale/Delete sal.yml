@@ -1,10 +1,11 @@
 info:
   name: Delete sal
   type: http
+  seq: 1
 
 http:
   method: DELETE
-  url: http://localhost:3000/salRouter/:id
+  url: http://localhost:3000/sale/:id
   params:
     - name: id
       value: ""
