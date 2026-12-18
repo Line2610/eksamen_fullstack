@@ -37,12 +37,6 @@ export default function Sidebar({ activePage, onPageChange }) {
               </button>
             </li>
             <li>
-              <a href="Kunder">
-                <span>Kunder</span>
-              </a>
-            </li>
-
-            <li>
               <a className="active" href="Sale" aria-current="page">
                 <span>Sale</span>
               </a>
