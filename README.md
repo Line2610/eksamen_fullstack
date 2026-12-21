@@ -20,15 +20,15 @@ Systemet kan anvendes af biografmedarbejdere til at administrere film, genrer, s
 
 Typiske brugsscenarier omfatter:
 
-Administration af film: Oprette, hente, opdatere og slette film samt tilknytte genrer til film.
+Administration af film: Oprette, hente og slette film samt tilknytte genrer til film.
 
-Administration af forestillinger: Oprette og slette forestillinger med tilhørende film, sal og starttidspunkt.
+Forestillinger: Hente forestillinger med tilhørende film, sal og starttidspunkt.
 
-Billetsalg: Registrere billetkøb til en bestemt forestilling og et eller flere sæder.
+Billetsalg: Registrere billetkøb til en bestemt forestilling og et eller flere sæder samt hente og slette solgte billetter.
 
-Kundehåndtering: Oprette og hente kundeoplysninger i forbindelse med billetsalg.
+Kundehåndtering: Hente kundeoplysninger. Nye kunder oprettes automatisk i forbindelse med et billetkøb.
 
-Administration af biografens faciliteter: Håndtere biografsale og deres tilhørende sæder.
+Biografens faciliteter: Hente oplysninger om sale og deres tilhørende sæder.
 
 Systemet indeholder desuden forretningsregler, der sikrer, at centrale krav overholdes. Det omfatter blandt andet, at et sæde ikke kan sælges flere gange til samme forestilling, at der maksimalt kan købes otte billetter ad gangen, og at forestillinger ikke kan overlappe i samme sal.
 
@@ -84,36 +84,42 @@ Begge servere skal være startet i hver sin terminal under lokal udvikling.
 frontend/
 │
 ├── public/
+│ ├── favicon.svg
+│ └── icons.svg
 │
 ├── src/
 │ ├── components/
 │ │ ├── Sidebar.jsx
-│ │ ├── Header.jsx
-│ │ └── Layout.jsx
 │ │
 │ ├── pages/
 │ │ ├── Dashboard.jsx
-│ │ ├── Film.jsx
+│ │ ├── Filmoversigt.jsx
 │ │ ├── Forestillinger.jsx
 │ │ ├── Billetter.jsx
-│ │ ├── Kunder.jsx
-│ │ ├── Sale.jsx
-│ │ └── Genrer.jsx
 │ │
 │ ├── services/
-│ │ ├── filmService.js
-│ │ ├── forestillingService.js
-│ │ └── billetService.js
+│ │ ├── api.jsx
+│ │ ├── billetService.jsx
+│ │ ├── filmService.jsx
+│ │ ├── forestillingService.jsx
+│ │ ├── genreService.jsx
+│ │ ├── kundeService.jsx
+│ │ ├── saedeService.jsx
+│ │ └── saleService.jsx
 │ │
 │ ├── App.jsx
 │ ├── main.jsx
 │ └── index.css
 │
-└── package.json
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
 
-3. Wireframes
+3. Dokumentation
 
-Wireframes findes under mappen docs. Her kan man se wireframes over alle sider for at få strukturen for frontenden.
+Projektets dokumentation findes i mappen docs, herunder E/R-diagram, pseudokode og API-dokumentation.
 
 ### Backend
 
@@ -137,10 +143,10 @@ Højreklik på Databases, og vælg Create → Database.
 
 Giv databasen navnet biograf, og gem.
 
-Åbn den nye database, og brug Query Tool til at køre projektets SQL-filer:
+Åbn den nye database, og brug Query Tool til at køre projektets SQL-filer fra mappen database:
 
-- 1.schema.sql
-- 2.seed.sql
+- schema.sql
+- seed.sql
 
 Kontrollér under Schemas → public → Tables, at tabellerne er oprettet korrekt.
 
@@ -175,7 +181,7 @@ Projektet er opbygget i forskellige mapper, som hver har sit eget ansvar.
 
 Arkitektur
 
-Routes: Definerer API'ets endpoints og forbinder dem med de relevante controllere.
+Routers: Definerer API'ets endpoints og forbinder dem med de relevante controllere.
 
 Controllers: Håndterer HTTP-forespørgsler og HTTP-svar fra klienten.
 
@@ -185,13 +191,11 @@ Repositories: Håndterer kommunikation med PostgreSQL-databasen og udfører SQL-
 
 Errorhandling: Indeholder håndtering af HTTP-fejl og fejlmeddelelser.
 
-DTOs: Bruges til at strukturere og forme data, der sendes mellem systemets lag.
-
 Den overordnede dataflow er:
 
 Frontend
 ↓
-Routes
+Routers
 ↓
 Controllers
 ↓
@@ -205,40 +209,109 @@ Ved funktioner, hvor der ikke er behov for forretningsregler, kan controlleren k
 
 6. Mappestruktur
 
-Projektet er opdelt i fem hovedmapper, som hver har deres eget formål.
+Projektets vigtigste mapper og filer er:
 
 biograf/
 │
 ├── api-test/
-│ └── Bruno endpoints og API-tests
+│ └── biograf/
+│     ├── billetter/
+│     │   ├── folder.yml
+│     │   ├── Delete billet.yml
+│     │   ├── Get all billetter.yml
+│     │   └── Get single billet.yml
+│     ├── film/
+│     │   ├── folder.yml
+│     │   ├── Create film.yml
+│     │   ├── Delete film.yml
+│     │   ├── Get all film.yml
+│     │   └── Get single film.yml
+│     ├── filmGenrer/
+│     │   ├── folder.yml
+│     │   ├── Add filmgenrer.yml
+│     │   ├── Get all filmGenrer.yml
+│     │   └── Get single filmGenrer.yml
+│     ├── forestillinger/
+│     │   ├── folder.yml
+│     │   ├── Get all forestillinger.yml
+│     │   └── Get single forestilling.yml
+│     ├── genrer/
+│     │   ├── folder.yml
+│     │   ├── Get all genrer.yml
+│     │   └── Get single genrer.yml
+│     ├── kunder/
+│     │   ├── folder.yml
+│     │   ├── Get all kunder.yml
+│     │   ├── Get single kunde.yml
+│     │   └── Get single saede.yml
+│     ├── saeder/
+│     │   ├── folder.yml
+│     │   ├── Get all saeder.yml
+│     │   ├── Get saeder by sal id.yml
+│     │   └── Get single saede.yml
+│     ├── sale/
+│     │   ├── folder.yml
+│     │   ├── Get all sale.yml
+│     │   └── Get single sal.yml
+│     └── opencollection.yml
 │
 ├── backend/
 │ ├── controllers/
-│ ├── database/
-│ │ ├── schema.sql
-│ │ └── seed.sql
-│ ├── dtos/
+│ │   ├── billetter.controller.js
+│ │   ├── film.controller.js
+│ │   ├── filmGenrer.controller.js
+│ │   ├── forestillinger.controller.js
+│ │   ├── genrer.controller.js
+│ │   ├── kunder.controller.js
+│ │   ├── saeder.controller.js
+│ │   └── sale.controller.js
 │ ├── errorhandling/
+│ │   ├── Errorhandling.js
+│ │   └── HTTPError.js
 │ ├── repositories/
-│ ├── routes/
+│ │   ├── billetter.repository.js
+│ │   ├── film.repository.js
+│ │   ├── filmGenrer.repository.js
+│ │   ├── forestillinger.repository.js
+│ │   ├── genrer.repository.js
+│ │   ├── kunder.repository.js
+│ │   ├── saeder.repository.js
+│ │   └── sale.repository.js
+│ ├── routers/
+│ │   ├── billetter.router.js
+│ │   ├── film.router.js
+│ │   ├── filmGenrer.router.js
+│ │   ├── forestillinger.router.js
+│ │   ├── genrer.router.js
+│ │   ├── kunder.router.js
+│ │   ├── saeder.router.js
+│ │   └── sale.router.js
 │ ├── services/
+│ │   ├── filmGenrer.service.js
+│ │   └── købBillet.service.js
 │ ├── .env.example
 │ ├── app.js
 │ ├── db.js
 │ ├── package.json
 │ └── package-lock.json
 │
+├── database/
+│ ├── schema.sql
+│ └── seed.sql
+│
 ├── frontend/
 │ ├── public/
 │ ├── src/
 │ ├── index.html
 │ ├── package.json
-│ └── ...
+│ ├── package-lock.json
+│ ├── eslint.config.js
+│ └── vite.config.js
 │
 ├── docs/
-│ ├── pseudokode/
-│ ├── wireframes/
-│ └── ER-diagram.pdf
+│ ├── ER-diagram.webp
+│ ├── Pseudokode.md
+│ └── api-documentation.md
 │
 └── README.md
 
@@ -252,7 +325,7 @@ JavaScript-filer navngives med små bogstaver og punktum til at adskille filens 
 
 Funktioner og variabler navngives med camelCase, eksempelvis getAllForestillinger.
 
-Services navngives efter den handling, de udfører, eksempelvis opretForestilling.service.js.
+Services navngives efter deres funktion, eksempelvis købBillet.service.js og filmGenrer.service.js.
 
 Databasens tabeller navngives med små bogstaver og flertalsform, eksempelvis forestillinger og billetter.
 
@@ -302,67 +375,59 @@ Pseudokode for servicefunktionerne findes i docs-mappen.
 
 11. API beskrivelser
 
-API'et giver adgang til projektets otte ressourcer gennem HTTP-metoderne GET, POST, PUT og DELETE.
+API'et giver adgang til projektets ressourcer via de HTTP-metoder, der er beskrevet nedenfor. Skrivefunktioner findes kun for de handlinger, som systemet bruger: oprettelse og sletning af film, tilknytning af genrer til film, billetkøb og sletning af billetter. Ved billetkøb oprettes kunden sammen med billetterne i samme transaktion.
 
 Alle endpoints tilgås lokalt via `http://localhost:3000`.
 
 ### Forestillinger
 
-| Method | Route                 | Beskrivelse                             |
-| ------ | --------------------- | --------------------------------------- |
-| GET    | `/forestillinger`     | Henter alle forestillinger.             |
-| GET    | `/forestillinger/:id` | Henter en bestemt forestilling.         |
-| POST   | `/forestillinger`     | Opretter en ny forestilling.            |
-| PUT    | `/forestillinger/:id` | Opdaterer en eksisterende forestilling. |
-| DELETE | `/forestillinger/:id` | Sletter en forestilling.                |
+| Method | Route                 | Beskrivelse                     |
+| ------ | --------------------- | ------------------------------- |
+| GET    | `/forestillinger`     | Henter alle forestillinger.     |
+| GET    | `/forestillinger/:id` | Henter en bestemt forestilling. |
 
 ### Billetter
 
-| Method | Route            | Beskrivelse               |
-| ------ | ---------------- | ------------------------- |
-| GET    | `/billetter`     | Henter alle billetter.    |
-| GET    | `/billetter/:id` | Henter en bestemt billet. |
-| POST   | `/billetter`     | Køber en billet.          |
-| DELETE | `/billetter/:id` | Sletter en billet.        |
+| Method | Route                                   | Beskrivelse                                                               |
+| ------ | --------------------------------------- | ------------------------------------------------------------------------- |
+| GET    | `/billetter`                            | Henter alle solgte billetter.                                             |
+| GET    | `/billetter/:id`                        | Henter en bestemt billet.                                                 |
+| POST   | `/billetter/ny-kunde`                   | Opretter en kunde og køber en eller flere billetter i samme transaktion.  |
+| DELETE | `/billetter/:id`                        | Sletter en billet.                                                        |
+| GET    | `/billetter/forestilling/:forestillingId` | Henter billetter til en bestemt forestilling.                            |
 
 ### Film
 
 | Method | Route       | Beskrivelse                     |
 | ------ | ----------- | ------------------------------- |
-| GET    | `/film`     | Henter alle film.               |
-| GET    | `/film/:id` | Henter en bestemt film.         |
-| POST   | `/film`     | Opretter en ny film.            |
-| PUT    | `/film/:id` | Opdaterer en eksisterende film. |
-| DELETE | `/film/:id` | Sletter en film.                |
+| GET    | `/film`     | Henter alle film.       |
+| GET    | `/film/:id` | Henter en bestemt film. |
+| POST   | `/film`     | Opretter en ny film.    |
+| DELETE | `/film/:id` | Sletter en film.        |
 
 ### Film_genrer
 
 | Method | Route                                      | Beskrivelse                                    |
 | ------ | ------------------------------------------ | ---------------------------------------------- |
-| GET    | `/film-genrer`                             | Henter alle relationer mellem film og genrer.  |
-| GET    | `/film-genrer/film/:filmId`                | Henter alle genrer tilknyttet en bestemt film. |
-| POST   | `/film-genrer/film/:filmId`                | Tilføjer en genre til en bestemt film.         |
-| DELETE | `/film-genrer/film/:filmId/genre/:genreId` | Fjerner en genre fra en bestemt film.          |
+| GET    | `/film-genrer`              | Henter alle relationer mellem film og genrer.  |
+| GET    | `/film-genrer/film/:filmId` | Henter alle genrer tilknyttet en bestemt film. |
+| POST   | `/film-genrer/film/:filmId` | Tilføjer en genre til en bestemt film.         |
 
 ### Genrer
 
 | Method | Route         | Beskrivelse                      |
 | ------ | ------------- | -------------------------------- |
-| GET    | `/genrer`     | Henter alle genrer.              |
-| GET    | `/genrer/:id` | Henter en bestemt genre.         |
-| POST   | `/genrer`     | Opretter en ny genre.            |
-| PUT    | `/genrer/:id` | Opdaterer en eksisterende genre. |
-| DELETE | `/genrer/:id` | Sletter en genre.                |
+| GET    | `/genrer`     | Henter alle genrer.      |
+| GET    | `/genrer/:id` | Henter en bestemt genre. |
 
 ### Kunder
 
 | Method | Route         | Beskrivelse                      |
 | ------ | ------------- | -------------------------------- |
-| GET    | `/kunder`     | Henter alle kunder.              |
-| GET    | `/kunder/:id` | Henter en bestemt kunde.         |
-| POST   | `/kunder`     | Opretter en ny kunde.            |
-| PUT    | `/kunder/:id` | Opdaterer en eksisterende kunde. |
-| DELETE | `/kunder/:id` | Sletter en kunde.                |
+| GET    | `/kunder`     | Henter alle kunder.      |
+| GET    | `/kunder/:id` | Henter en bestemt kunde. |
+
+Der findes ikke separate endpoints til oprettelse, ændring eller sletning af kunder. En ny kunde oprettes gennem `POST /billetter/ny-kunde`, når et billetkøb gennemføres.
 
 ### Sæder
 
@@ -376,10 +441,8 @@ Alle endpoints tilgås lokalt via `http://localhost:3000`.
 
 | Method | Route       | Beskrivelse                    |
 | ------ | ----------- | ------------------------------ |
-| GET    | `/sale`     | Henter alle sale.              |
-| GET    | `/sale/:id` | Henter en bestemt sal.         |
-| PUT    | `/sale/:id` | Opdaterer en eksisterende sal. |
-| DELETE | `/sale/:id` | Sletter en sal.                |
+| GET    | `/sale`     | Henter alle sale.      |
+| GET    | `/sale/:id` | Henter en bestemt sal. |
 
 ### Database
 

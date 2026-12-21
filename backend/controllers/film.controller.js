@@ -19,14 +19,6 @@ export async function createFilm(req, res) {
   res.status(201).json(film);
 }
 
-export async function updateFilm(req, res) {
-  const film = await filmRepository.updateFilm(req.params.id, req.body);
-  if (!film) {
-    throw new HTTPError(404, "Film ikke fundet");
-  }
-  res.status(200).json(film);
-}
-
 export async function deleteFilm(req, res) {
   const film = await filmRepository.deleteFilm(req.params.id);
   if (!film) {

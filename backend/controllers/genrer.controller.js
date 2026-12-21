@@ -13,24 +13,3 @@ export async function getGenreById(req, res) {
   }
   res.status(200).json(genre);
 }
-
-export async function createGenre(req, res) {
-  const genre = await genrerRepository.createGenre(req.body);
-  res.status(201).json(genre);
-}
-
-export async function updateGenre(req, res) {
-  const genre = await genrerRepository.updateGenre(req.params.id, req.body);
-  if (!genre) {
-    throw new HTTPError(404, "Genre ikke fundet");
-  }
-  res.status(200).json(genre);
-}
-
-export async function deleteGenre(req, res) {
-  const genre = await genrerRepository.deleteGenre(req.params.id);
-  if (!genre) {
-    throw new HTTPError(404, "Genre ikke fundet");
-  }
-  res.status(200).json(genre);
-}

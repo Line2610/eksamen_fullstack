@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { hentAlleBilletter, koebBilletMedNyKunde } from "../services/billetService";
+import { hentAlleBilletter, koebBilletMedNyKunde, sletBillet } from "../services/billetService";
 import { hentAlleKunder } from "../services/kundeService";
 import { hentAlleForestillinger } from "../services/forestillingService";
 import { hentAlleSaeder } from "../services/saedeService";
@@ -15,6 +15,7 @@ function Billetter() {
   const [kunde, setKunde] = useState({ fornavn: "", efternavn: "", telefon_nr: "", email: "" });
 
   const [loading, setLoading] = useState(true);
+  const [sletterBilletId, setSletterBilletId] = useState(null);
   const [fejl, setFejl] = useState("");
   const [besked, setBesked] = useState("");
 
@@ -37,6 +38,24 @@ function Billetter() {
   useEffect(() => {
     hentData();
   }, []);
+
+  async function handleSletBillet(billet) {
+    if (!window.confirm("Vil du slette denne billet?")) return;
+
+    setSletterBilletId(billet.id);
+    setFejl("");
+    setBesked("");
+
+    try {
+      await sletBillet(billet.id);
+      setBilletter((aktuelleBilletter) => aktuelleBilletter.filter((aktuelBillet) => aktuelBillet.id !== billet.id));
+      setBesked("Billetten er slettet.");
+    } catch (error) {
+      setFejl(error.message || "Kunne ikke slette billetten.");
+    } finally {
+      setSletterBilletId(null);
+    }
+  }
 
   // Finder den valgte forestilling
   const valgtForestilling = forestillinger.find((forestilling) => String(forestilling.id) === forestillingId);
@@ -222,6 +241,7 @@ function Billetter() {
                 <th>Sal</th>
                 <th>Sæde</th>
                 <th>Pris</th>
+                <th>Handling</th>
               </tr>
             </thead>
 
@@ -241,6 +261,16 @@ function Billetter() {
                     <td>{forestilling?.sal_navn}</td>
                     <td>{saede && `Række ${saede.raekke}, sæde ${saede.nummer}`}</td>
                     <td className="billet-pris">{billet.pris} kr.</td>
+                    <td>
+                      <button
+                        className="billet-slet-knap"
+                        disabled={sletterBilletId === billet.id}
+                        onClick={() => handleSletBillet(billet)}
+                        type="button"
+                      >
+                        {sletterBilletId === billet.id ? "Sletter..." : "Slet"}
+                      </button>
+                    </td>
                   </tr>
                 );
               })}

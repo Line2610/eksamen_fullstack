@@ -13,24 +13,3 @@ export async function getKunderById(req, res) {
   }
   res.status(200).json(kunde);
 }
-
-export async function createKunde(req, res) {
-  const kunde = await kunderRepository.createKunde(req.body);
-  res.status(201).json(kunde);
-}
-
-export async function updateKunde(req, res) {
-  const kunde = await kunderRepository.updateKunde(req.params.id, req.body);
-  if (!kunde) {
-    throw new HTTPError(404, "Kunde ikke fundet");
-  }
-  res.status(200).json(kunde);
-}
-
-export async function deleteKunde(req, res) {
-  const kunde = await kunderRepository.deleteKunde(req.params.id);
-  if (!kunde) {
-    throw new HTTPError(404, "Kunde ikke fundet");
-  }
-  res.status(200).json(kunde);
-}
