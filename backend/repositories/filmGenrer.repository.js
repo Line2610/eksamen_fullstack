@@ -57,3 +57,8 @@ export async function deleteFilmGenre(filmId, genrerId) {
   );
   return result.rows[0];
 }
+
+export async function deleteGenrerByFilmId(filmId) {
+  const result = await pool.query("DELETE FROM film_genrer WHERE film_id = $1 RETURNING *", [filmId]);
+  return result.rows;
+}

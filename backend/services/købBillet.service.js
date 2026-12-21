@@ -35,6 +35,10 @@ export async function koebBillet(data) {
     throw new HTTPError(404, "Forestilling ikke fundet");
   }
 
+  if (new Date(forestilling.starttidspunkt) <= new Date()) {
+    throw new HTTPError(400, "Forestillingen er startet eller afsluttet");
+  }
+
   const kunde = await kundeRepository.getKundeById(data.kunde_id);
   if (!kunde) {
     throw new HTTPError(404, "Kunde ikke fundet");
@@ -98,19 +102,17 @@ export async function koebBilletMedNyKunde(data) {
     await client.query("BEGIN");
     transactionStarted = true;
 
-    const forestillingResult = await client.query(
-      "SELECT id, sal_id, pris FROM forestillinger WHERE id = $1",
-      [forestilling_id],
-    );
+    const forestillingResult = await client.query("SELECT id, sal_id, pris, starttidspunkt FROM forestillinger WHERE id = $1", [forestilling_id]);
     const forestilling = forestillingResult.rows[0];
     if (!forestilling) {
       throw new HTTPError(404, "Forestilling ikke fundet");
     }
 
-    const saedeResult = await client.query(
-      "SELECT id, sal_id FROM saeder WHERE id = ANY($1::integer[])",
-      [saede_ids],
-    );
+    if (new Date(forestilling.starttidspunkt) <= new Date()) {
+      throw new HTTPError(400, "Forestillingen er startet eller afsluttet");
+    }
+
+    const saedeResult = await client.query("SELECT id, sal_id FROM saeder WHERE id = ANY($1::integer[])", [saede_ids]);
     if (saedeResult.rowCount !== saede_ids.length) {
       throw new HTTPError(404, "Sæde ikke fundet");
     }
@@ -119,10 +121,7 @@ export async function koebBilletMedNyKunde(data) {
       throw new HTTPError(400, "Sædet tilhører ikke denne sal");
     }
 
-    const solgteSaederResult = await client.query(
-      "SELECT saede_id FROM billetter WHERE forestilling_id = $1 AND saede_id = ANY($2::integer[])",
-      [forestilling_id, saede_ids],
-    );
+    const solgteSaederResult = await client.query("SELECT saede_id FROM billetter WHERE forestilling_id = $1 AND saede_id = ANY($2::integer[])", [forestilling_id, saede_ids]);
     if (solgteSaederResult.rowCount > 0) {
       throw new HTTPError(409, "Et eller flere valgte sæder er allerede solgt");
     }

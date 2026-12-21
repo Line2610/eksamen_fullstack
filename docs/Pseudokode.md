@@ -64,6 +64,9 @@ FUNKTION opretForestilling(filmId, salId, starttidspunkt, pris)
     Hvis starttidspunkt er i fortiden
         Send fejlkode 400 "Starttidspunkt skal være i fremtiden"
 
+    Hvis starttidspunkt er før filmens premiere
+        Send fejlkode 400 "Forestillingen kan ikke ligge før filmens premiere"
+
     Hvis der findes en forestilling i samme sal,
     hvor starttidspunkt overlapper med en eksisterende forestillings varighed
         Send fejlkode 409 "Salen er optaget i det tidsrum"
@@ -82,9 +85,24 @@ FUNKTION sletForestilling(forestillingId)
 
     Slet forestilling
 
-    Returner besked "Forestillingen er slettet"
+    Returner den slettede forestilling
 
-FUNKTION opretBillet(forestillingId, saedeId, kundeId)
+
+FUNKTION sletFilm(filmId)
+
+    Hvis film ikke findes
+        Send fejlkode 404 "Film ikke fundet"
+
+    Hvis der findes forestillinger med filmen
+        Send fejlkode 409 "Filmen kan ikke slettes, da der er forestillinger med den"
+
+    Slet filmens genrer
+    Slet film
+
+    Returner den slettede film
+
+
+FUNKTION koebBillet(forestillingId, saedeId, kundeId)
 
     Hvis forestilling ikke findes
         Send fejlkode 404 "Forestilling ikke fundet"
@@ -142,12 +160,6 @@ FUNKTION tilfoejGenreTilFilm(filmId, genreId)
     Returner den oprettede film-genre relation
 
 FUNKTION removeGenreFromFilm(filmId, genreId)
-
-    Hvis film ikke findes
-        Send fejlkode 404 "Film ikke fundet"
-
-    Hvis genre ikke findes
-        Send fejlkode 404 "Genre ikke fundet"
 
     Hvis relationen mellem film og genre ikke findes
         Send fejlkode 404 "Film-genren blev ikke fundet"
