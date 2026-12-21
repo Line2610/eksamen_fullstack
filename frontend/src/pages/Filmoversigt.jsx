@@ -185,9 +185,6 @@ export default function Filmoversigt() {
                   <td>{formaterDato(filmen.premiere)}</td>
                   <td>
                     <div className="film-actions">
-                      <button className="film-action" type="button" disabled>
-                        Rediger
-                      </button>
                       <button className="film-action" type="button" onClick={() => handleSlet(filmen)}>
                         Slet
                       </button>
