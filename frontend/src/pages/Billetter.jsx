@@ -167,20 +167,24 @@ function Billetter() {
           </thead>
 
           <tbody>
-            {billetter.map((billet) => (
-              <tr key={billet.id}>
-                <td>{billet.kunde_navn}</td>
-                <td>{billet.film_titel}</td>
-                <td>{billet.dato}</td>
-                <td>{billet.starttid}</td>
-                <td>{billet.sal_nummer}</td>
-                <td>
-                  {billet.raekke}
-                  {billet.saedenummer}
-                </td>
-                <td>{billet.pris} kr.</td>
-              </tr>
-            ))}
+            {billetter.map((billet) => {
+              const kunde = kunder.find((kunde) => String(kunde.id) === String(billet.kunde_id));
+              const forestilling = forestillinger.find((forestilling) => String(forestilling.id) === String(billet.forestilling_id));
+              const saede = saeder.find((saede) => String(saede.id) === String(billet.saede_id));
+              const tidspunkt = forestilling ? new Date(forestilling.starttidspunkt) : null;
+
+              return (
+                <tr key={billet.id}>
+                  <td>{kunde && `${kunde.fornavn} ${kunde.efternavn}`}</td>
+                  <td>{forestilling?.titel}</td>
+                  <td>{tidspunkt?.toLocaleDateString("da-DK")}</td>
+                  <td>{tidspunkt?.toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" })}</td>
+                  <td>{forestilling?.sal_navn}</td>
+                  <td>{saede && `Række ${saede.raekke}, sæde ${saede.nummer}`}</td>
+                  <td>{billet.pris} kr.</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
 
