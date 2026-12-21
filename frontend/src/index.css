@@ -141,7 +141,10 @@ body {
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 
 .opret-billet form > button[type="submit"]:hover {
@@ -269,14 +272,30 @@ body {
   white-space: normal;
 }
 
-.billetter-table th:nth-child(1) { width: 15%; }
-.billetter-table th:nth-child(2) { width: 17%; }
-.billetter-table th:nth-child(3) { width: 11%; }
-.billetter-table th:nth-child(4) { width: 12%; }
-.billetter-table th:nth-child(5) { width: 9%; }
-.billetter-table th:nth-child(6) { width: 16%; }
-.billetter-table th:nth-child(7) { width: 10%; }
-.billetter-table th:nth-child(8) { width: 10%; }
+.billetter-table th:nth-child(1) {
+  width: 15%;
+}
+.billetter-table th:nth-child(2) {
+  width: 17%;
+}
+.billetter-table th:nth-child(3) {
+  width: 11%;
+}
+.billetter-table th:nth-child(4) {
+  width: 12%;
+}
+.billetter-table th:nth-child(5) {
+  width: 9%;
+}
+.billetter-table th:nth-child(6) {
+  width: 16%;
+}
+.billetter-table th:nth-child(7) {
+  width: 10%;
+}
+.billetter-table th:nth-child(8) {
+  width: 10%;
+}
 
 .billetter-table th,
 .billetter-table td {
@@ -319,20 +338,19 @@ body {
 }
 
 .billet-slet-knap {
-  border: 1px solid #8a3a43;
+  border: 1px solid #3b4252;
   border-radius: 7px;
   padding: 5px 9px;
-  background: #461e22;
-  color: #ffd9dc;
+  background: transparent;
+  color: #f3f4f6;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .billet-slet-knap:hover:not(:disabled) {
-  border-color: #d65b66;
-  background: #65282e;
+  background: #252c40;
 }
 
 .billet-slet-knap:disabled {
