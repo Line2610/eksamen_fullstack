@@ -2,7 +2,9 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Filmoversigt from "./pages/Filmoversigt";
 import Forestillinger from "./pages/Forestillinger";
+import Billetter from "./pages/Billetter.jsx";
 import Sidebar from "./components/Sidebar.jsx";
+
 
 function App() {
   return (
@@ -13,6 +15,7 @@ function App() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="film" element={<Filmoversigt />} />
           <Route path="forestillinger" element={<Forestillinger />} />
+          <Route path="billetter" element={<Billetter />} />
           <Route path="*" element={<Navigate to="/film" replace />} />
         </Route>
       </Routes>
