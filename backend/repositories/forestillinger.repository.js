@@ -27,6 +27,11 @@ export async function getForestillingerById(id) {
   return result.rows[0];
 }
 
+export async function getForestillingerByFilmId(filmId) {
+  const result = await pool.query("SELECT * FROM forestillinger WHERE film_id = $1", [filmId]);
+  return result.rows;
+}
+
 export async function erSalOptaget(salId, starttidspunkt, sluttidspunkt) {
   const result = await pool.query(
     `SELECT EXISTS (
