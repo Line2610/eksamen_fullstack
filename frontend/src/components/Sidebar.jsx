@@ -40,12 +40,6 @@ export default function Sidebar() {
                 <span>Billetter</span>
               </NavLink>
             </li>
-
-            <li>
-              <NavLink to="/dashboard">
-                <span>Dashboard</span>
-              </NavLink>
-            </li>
           </ul>
         </nav>
       </aside>
