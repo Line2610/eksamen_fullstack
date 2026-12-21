@@ -47,32 +47,3 @@ export async function erSalOptaget(salId, starttidspunkt, sluttidspunkt) {
 
   return result.rows[0].optaget;
 }
-
-export async function createForestillinger(data) {
-  const { film_id, sal_id, starttidspunkt, pris } = data;
-
-  const result = await pool.query("INSERT INTO forestillinger (film_id, sal_id, starttidspunkt, pris) VALUES ($1, $2, $3, $4) RETURNING *", [film_id, sal_id, starttidspunkt, pris]);
-  return result.rows[0];
-}
-
-export async function updateForestillinger(id, data) {
-  const { film_id, sal_id, starttidspunkt, pris } = data;
-
-  const result = await pool.query("UPDATE forestillinger SET film_id = $1, sal_id = $2, starttidspunkt = $3, pris = $4 WHERE id = $5 RETURNING *", [film_id, sal_id, starttidspunkt, pris, id]);
-
-  if (result.rowCount === 0) {
-    return null;
-  }
-
-  return result.rows[0];
-}
-
-export async function deleteForestilling(id) {
-  const result = await pool.query("DELETE FROM forestillinger WHERE id = $1 RETURNING *", [id]);
-
-  if (result.rowCount === 0) {
-    return null;
-  }
-
-  return result.rows[0];
-}

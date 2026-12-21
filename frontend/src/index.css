@@ -269,13 +269,14 @@ body {
   white-space: normal;
 }
 
-.billetter-table th:nth-child(1) { width: 17%; }
-.billetter-table th:nth-child(2) { width: 19%; }
-.billetter-table th:nth-child(3) { width: 12%; }
-.billetter-table th:nth-child(4) { width: 13%; }
-.billetter-table th:nth-child(5) { width: 10%; }
-.billetter-table th:nth-child(6) { width: 17%; }
-.billetter-table th:nth-child(7) { width: 12%; }
+.billetter-table th:nth-child(1) { width: 15%; }
+.billetter-table th:nth-child(2) { width: 17%; }
+.billetter-table th:nth-child(3) { width: 11%; }
+.billetter-table th:nth-child(4) { width: 12%; }
+.billetter-table th:nth-child(5) { width: 9%; }
+.billetter-table th:nth-child(6) { width: 16%; }
+.billetter-table th:nth-child(7) { width: 10%; }
+.billetter-table th:nth-child(8) { width: 10%; }
 
 .billetter-table th,
 .billetter-table td {
@@ -315,6 +316,28 @@ body {
 .billetter-table .billet-pris {
   color: #f3f4f6;
   font-weight: 700;
+}
+
+.billet-slet-knap {
+  border: 1px solid #8a3a43;
+  border-radius: 7px;
+  padding: 5px 9px;
+  background: #461e22;
+  color: #ffd9dc;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.billet-slet-knap:hover:not(:disabled) {
+  border-color: #d65b66;
+  background: #65282e;
+}
+
+.billet-slet-knap:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .forestilling-liste {

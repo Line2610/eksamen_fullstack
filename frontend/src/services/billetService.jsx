@@ -8,16 +8,10 @@ export async function hentAlleBilletter() {
   return handleResponse(response);
 }
 
-// Opret en billet
-export async function opretBillet(billetData) {
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(billetData),
+export async function sletBillet(billetId) {
+  const response = await fetch(`${API_URL}/${billetId}`, {
+    method: "DELETE",
   });
-
   return handleResponse(response);
 }
 
