@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-
-import { hentAlleBilletter, opretBillet } from "../services/billetService";
-
+import { hentAlleBilletter, opretBillet as koebBillet } from "../services/billetService";
 import { hentAlleKunder } from "../services/kundeService";
 import { hentAlleForestillinger } from "../services/forestillingService";
 import { hentAlleSaeder } from "../services/saedeService";
@@ -30,7 +28,7 @@ function Billetter() {
       setForestillinger(forestillingData);
       setSaeder(saedeData);
     } catch (error) {
-      setFejl("Kunne ikke hente data.");
+      setFejl(error.message || "Kunne ikke hente data.");
     } finally {
       setLoading(false);
     }
@@ -99,7 +97,7 @@ function Billetter() {
 
               {kunder.map((kunde) => (
                 <option key={kunde.id} value={kunde.id}>
-                  {kunde.navn}
+                  {kunde.fornavn} {kunde.efternavn}
                 </option>
               ))}
             </select>
@@ -121,7 +119,7 @@ function Billetter() {
 
               {forestillinger.map((forestilling) => (
                 <option key={forestilling.id} value={forestilling.id}>
-                  {forestilling.film_titel} - {forestilling.starttid}
+                  {forestilling.titel} - {new Date(forestilling.starttidspunkt).toLocaleString("da-DK")}
                 </option>
               ))}
             </select>
@@ -138,6 +136,7 @@ function Billetter() {
                   Række {saede.raekke}, sæde {saede.nummer}
                 </option>
               ))}
+              {forestillingId && ledigeSaeder.length === 0 && <option value="" disabled>Ingen ledige sæder</option>}
             </select>
           </div>
 
