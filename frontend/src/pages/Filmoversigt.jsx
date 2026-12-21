@@ -6,7 +6,7 @@ const tomFilm = {
   titel: "",
   alder: "Tilladt for alle",
   beskrivelse: "",
-  varighed_min: "",
+  starttidspunkt: "",
   premiere: "",
 };
 
@@ -34,10 +34,7 @@ export default function Filmoversigt() {
   const [gemmer, setGemmer] = useState(false);
 
   async function hentData() {
-    const [filmData, genreData] = await Promise.all([
-      hentAlleFilmMedGenrer(),
-      hentAlleGenrer(),
-    ]);
+    const [filmData, genreData] = await Promise.all([hentAlleFilmMedGenrer(), hentAlleGenrer()]);
     setFilm(filmData);
     setGenrer(genreData);
   }
@@ -63,9 +60,7 @@ export default function Filmoversigt() {
     };
   }, []);
 
-  const visteFilm = valgtGenre
-    ? film.filter((filmen) => filmen.genrer.includes(valgtGenre))
-    : film;
+  const visteFilm = valgtGenre ? film.filter((filmen) => filmen.genrer.includes(valgtGenre)) : film;
 
   async function handleSlet(filmen) {
     if (!window.confirm(`Vil du slette "${filmen.titel}"?`)) return;
@@ -86,11 +81,7 @@ export default function Filmoversigt() {
   }
 
   function skiftGenre(genreId) {
-    setValgteGenrer((nuværende) => (
-      nuværende.includes(genreId)
-        ? nuværende.filter((id) => id !== genreId)
-        : [...nuværende, genreId]
-    ));
+    setValgteGenrer((nuværende) => (nuværende.includes(genreId) ? nuværende.filter((id) => id !== genreId) : [...nuværende, genreId]));
   }
 
   async function handleOpret(event) {
@@ -99,15 +90,10 @@ export default function Filmoversigt() {
     setFejl("");
 
     try {
-      const oprettetFilm = await opretFilm({
-        ...nyFilm,
-        varighed_min: Number(nyFilm.varighed_min),
-      });
+      const oprettetFilm = await opretFilm(nyFilm);
 
       try {
-        await Promise.all(
-          valgteGenrer.map((genreId) => tilfoejGenreTilFilm(oprettetFilm.id, genreId)),
-        );
+        await Promise.all(valgteGenrer.map((genreId) => tilfoejGenreTilFilm(oprettetFilm.id, genreId)));
       } catch (error) {
         await hentData();
         lukFormular();
@@ -145,17 +131,19 @@ export default function Filmoversigt() {
         </button>
       </header>
 
-      {fejl && <p className="film-error" role="alert">Fejl: {fejl}</p>}
+      {fejl && (
+        <p className="film-error" role="alert">
+          Fejl: {fejl}
+        </p>
+      )}
 
       <div className="film-toolbar">
-        <select
-          aria-label="Filtrer efter genre"
-          value={valgtGenre}
-          onChange={(event) => setValgtGenre(event.target.value)}
-        >
+        <select aria-label="Filtrer efter genre" value={valgtGenre} onChange={(event) => setValgtGenre(event.target.value)}>
           <option value="">Alle genrer</option>
           {genrer.map((genre) => (
-            <option key={genre.id} value={genre.navn}>{genre.navn}</option>
+            <option key={genre.id} value={genre.navn}>
+              {genre.navn}
+            </option>
           ))}
         </select>
       </div>
@@ -175,35 +163,45 @@ export default function Filmoversigt() {
           <tbody>
             {visteFilm.length === 0 ? (
               <tr>
-                <td className="film-empty" colSpan="6">Ingen film i denne genre.</td>
-              </tr>
-            ) : visteFilm.map((filmen) => (
-              <tr key={filmen.id}>
-                <td className="film-title-cell">{filmen.titel}</td>
-                <td>
-                  <div className="film-genre-tags">
-                    {filmen.genrer.map((genre) => (
-                      <span className="film-genre-tag" key={genre}>{genre}</span>
-                    ))}
-                  </div>
-                </td>
-                <td>{filmen.alder}</td>
-                <td>{filmen.varighed_min} min</td>
-                <td>{formaterDato(filmen.premiere)}</td>
-                <td>
-                  <div className="film-actions">
-                    <button className="film-action" type="button" disabled>Rediger</button>
-                    <button className="film-action" type="button" onClick={() => handleSlet(filmen)}>
-                      Slet
-                    </button>
-                  </div>
+                <td className="film-empty" colSpan="6">
+                  Ingen film i denne genre.
                 </td>
               </tr>
-            ))}
+            ) : (
+              visteFilm.map((filmen) => (
+                <tr key={filmen.id}>
+                  <td className="film-title-cell">{filmen.titel}</td>
+                  <td>
+                    <div className="film-genre-tags">
+                      {filmen.genrer.map((genre) => (
+                        <span className="film-genre-tag" key={genre}>
+                          {genre}
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                  <td>{filmen.alder}</td>
+                  <td>{filmen.varighed_min} min</td>
+                  <td>{formaterDato(filmen.premiere)}</td>
+                  <td>
+                    <div className="film-actions">
+                      <button className="film-action" type="button" disabled>
+                        Rediger
+                      </button>
+                      <button className="film-action" type="button" onClick={() => handleSlet(filmen)}>
+                        Slet
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
-      <p className="film-count">Viser {visteFilm.length} af {film.length} film</p>
+      <p className="film-count">
+        Viser {visteFilm.length} af {film.length} film
+      </p>
 
       {formularAaben && (
         <div
@@ -215,13 +213,7 @@ export default function Filmoversigt() {
           <section className="film-modal" role="dialog" aria-modal="true" aria-labelledby="ny-film-title">
             <header className="film-modal-header">
               <h2 id="ny-film-title">Opret ny film</h2>
-              <button
-                className="film-action"
-                type="button"
-                aria-label="Luk formular"
-                disabled={gemmer}
-                onClick={lukFormular}
-              >
+              <button className="film-action" type="button" aria-label="Luk formular" disabled={gemmer} onClick={lukFormular}>
                 ×
               </button>
             </header>
@@ -229,64 +221,32 @@ export default function Filmoversigt() {
             <form className="film-form" onSubmit={handleOpret}>
               <label>
                 Titel
-                <input
-                  required
-                  maxLength="80"
-                  value={nyFilm.titel}
-                  onChange={(event) => setNyFilm({ ...nyFilm, titel: event.target.value })}
-                />
+                <input required maxLength="80" value={nyFilm.titel} onChange={(event) => setNyFilm({ ...nyFilm, titel: event.target.value })} />
               </label>
               <label>
                 Aldersgrænse
-                <select
-                  value={nyFilm.alder}
-                  onChange={(event) => setNyFilm({ ...nyFilm, alder: event.target.value })}
-                >
+                <select value={nyFilm.alder} onChange={(event) => setNyFilm({ ...nyFilm, alder: event.target.value })}>
                   <option>Tilladt for alle</option>
                   <option>Tilladt for børn over 7 år</option>
                   <option>Tilladt for børn over 11 år</option>
                   <option>Tilladt for børn over 15 år</option>
                 </select>
               </label>
+
               <label>
-                Beskrivelse
-                <textarea
-                  required
-                  maxLength="200"
-                  value={nyFilm.beskrivelse}
-                  onChange={(event) => setNyFilm({ ...nyFilm, beskrivelse: event.target.value })}
-                />
-              </label>
-              <label>
-                Varighed i minutter
-                <input
-                  required
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={nyFilm.varighed_min}
-                  onChange={(event) => setNyFilm({ ...nyFilm, varighed_min: event.target.value })}
-                />
+                Starttidspunkt
+                <input required type="time" value={nyFilm.starttidspunkt} onChange={(event) => setNyFilm({ ...nyFilm, starttidspunkt: event.target.value })} />
               </label>
               <label>
                 Premiere
-                <input
-                  required
-                  type="date"
-                  value={nyFilm.premiere}
-                  onChange={(event) => setNyFilm({ ...nyFilm, premiere: event.target.value })}
-                />
+                <input required type="date" value={nyFilm.premiere} onChange={(event) => setNyFilm({ ...nyFilm, premiere: event.target.value })} />
               </label>
               <fieldset>
                 <legend>Genrer</legend>
                 <div className="film-genre-options">
                   {genrer.map((genre) => (
                     <label className="film-genre-option" key={genre.id}>
-                      <input
-                        type="checkbox"
-                        checked={valgteGenrer.includes(genre.id)}
-                        onChange={() => skiftGenre(genre.id)}
-                      />
+                      <input type="checkbox" checked={valgteGenrer.includes(genre.id)} onChange={() => skiftGenre(genre.id)} />
                       {genre.navn}
                     </label>
                   ))}
