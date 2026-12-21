@@ -1,6 +1,5 @@
 import * as billetterService from "../services/købBillet.service.js";
 
-
 export async function getAllBilletter(_req, res) {
   const billetter = await billetterService.getAllBilletter();
   res.status(200).json(billetter);
@@ -19,4 +18,10 @@ export async function createBillet(req, res) {
 export async function deleteBillet(req, res) {
   await billetterService.deleteBillet(req.params.id);
   res.sendStatus(204);
+}
+
+export async function getBilletterByForestillingId(req, res) {
+  const billetter = await billetterService.getBilletterByForestillingId(req.params.forestillingId);
+
+  res.status(200).json(billetter);
 }

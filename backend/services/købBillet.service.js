@@ -8,6 +8,10 @@ export function getAllBilletter() {
   return billetRepository.getAllBilletter();
 }
 
+export function getBilletterByForestillingId(forestillingId) {
+  return billetRepository.getBilletterByForestillingId(forestillingId);
+}
+
 export async function getBilletById(id) {
   const billet = await billetRepository.getBilletById(id);
   if (!billet) {
