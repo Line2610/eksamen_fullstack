@@ -9,7 +9,7 @@ export default function Sidebar() {
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <h2 className="sidebar-title">Administration</h2>
+        <h2 className="sidebar-title">Biograf adminstation</h2>
 
         <nav>
           <ul className="sidebar-nav">
@@ -38,13 +38,6 @@ export default function Sidebar() {
               <NavLink to="/billetter">
                 <BsTicketPerforatedFill className="sidebar-icon" aria-hidden="true" />
                 <span>Billetter</span>
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink to="/sale">
-                <GiTheater className="sidebar-icon" aria-hidden="true" />
-                <span>Sale</span>
               </NavLink>
             </li>
           </ul>

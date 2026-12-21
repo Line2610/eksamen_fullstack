@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-
 import { hentAlleBilletter, opretBillet as koebBillet } from "../services/billetService";
-
 import { hentAlleKunder } from "../services/kundeService";
 import { hentAlleForestillinger } from "../services/forestillingService";
 import { hentAlleSaeder } from "../services/saedeService";
@@ -57,7 +55,7 @@ function Billetter() {
     setBesked("");
 
     try {
-      await koebBillet({
+      await opretBillet({
         kunde_id: Number(kundeId),
         forestilling_id: Number(forestillingId),
         saede_id: Number(saedeId),
