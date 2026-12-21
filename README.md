@@ -10,29 +10,24 @@ Github: Tamaraujma
 
 # Projekttype
 
-Biograf - bookingsystem
+Biografens administrationssystem
 
 # Projektets formål og anvendelse
 
-Projektet har til formål at udvikle et biografsystem, der gør det muligt at administrere biografens filmvisninger og håndtere billetsalg. Systemet er udviklet med en frontend, en backend og en PostgreSQL-database, som tilsammen sørger for at håndtere og opbevare systemets data.
+Projektet er et administrationssystem, som bruges til biografens interne brug. Det hjælper biografens medarbejdere med at administrere film, genrer, sale, sæder, forestillinger, kunder og billetsalg. Systemet består af en frontend, en backend og en PostgreSQL-database, som tilsammen håndterer og opbevarer data.
 
-Systemet kan anvendes af biografmedarbejdere til at administrere film, genrer, sale, sæder, forestillinger og kunder samt til at håndtere billetkøb.
+Systemet er målrettet medarbejdere og fungerer ikke som en offentlig selvbetjening, hvor biografens gæster selv finder og booker billetter.
 
-Typiske brugsscenarier omfatter:
+Medarbejdere kan blandt andet bruge systemet til at:
 
-Administration af film: Oprette, hente, opdatere og slette film samt tilknytte genrer til film.
+- Administrere film og tilknytte genrer.
+- Oprette og vedligeholde forestillinger med film, sal, starttidspunkt og pris.
+- Administrere biografens sale og sæder.
+- Oprette og hente kundeoplysninger.
+- Registrere og administrere billetsalg til forestillinger.
+- Få et overblik over film, forestillinger, billetter, kunder og sale på dashboardet.
 
-Administration af forestillinger: Oprette og slette forestillinger med tilhørende film, sal og starttidspunkt.
-
-Billetsalg: Registrere billetkøb til en bestemt forestilling og et eller flere sæder.
-
-Kundehåndtering: Oprette og hente kundeoplysninger i forbindelse med billetsalg.
-
-Administration af biografens faciliteter: Håndtere biografsale og deres tilhørende sæder.
-
-Systemet indeholder desuden forretningsregler, der sikrer, at centrale krav overholdes. Det omfatter blandt andet, at et sæde ikke kan sælges flere gange til samme forestilling, at der maksimalt kan købes otte billetter ad gangen, og at forestillinger ikke kan overlappe i samme sal.
-
-Formålet er dermed at skabe et samlet system, der håndterer biografens centrale administrative funktioner og sikrer konsistens mellem de forskellige data.
+Systemet indeholder forretningsregler, der sikre korrekt data. Et sæde kan eksempelvis ikke sælges flere gange til samme forestilling, en kunde kan højst købe otte billetter til en forestilling, og forestillinger kan ikke overlappe i samme sal.
 
 ### Frontend
 
@@ -318,12 +313,12 @@ Alle endpoints tilgås lokalt via `http://localhost:3000`.
 
 ### Billetter
 
-| Method | Route            | Beskrivelse               |
-| ------ | ---------------- | ------------------------- |
-| GET    | `/billetter`     | Henter alle billetter.    |
-| GET    | `/billetter/:id` | Henter en bestemt billet. |
-| POST   | `/billetter`     | Køber en billet.          |
-| DELETE | `/billetter/:id` | Sletter en billet.        |
+| Method | Route            | Beskrivelse                                    |
+| ------ | ---------------- | ---------------------------------------------- |
+| GET    | `/billetter`     | Henter alle billetter.                         |
+| GET    | `/billetter/:id` | Henter en bestemt billet.                      |
+| POST   | `/billetter`     | Registrerer et billetsalg til en forestilling. |
+| DELETE | `/billetter/:id` | Sletter en billet.                             |
 
 ### Film
 
