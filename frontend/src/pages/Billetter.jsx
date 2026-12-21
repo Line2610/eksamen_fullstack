@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { hentAlleBilletter, opretBillet as koebBillet } from "../services/billetService";
+import { hentAlleBilletter, koebBilletMedNyKunde } from "../services/billetService";
 import { hentAlleKunder } from "../services/kundeService";
 import { hentAlleForestillinger } from "../services/forestillingService";
 import { hentAlleSaeder } from "../services/saedeService";
@@ -10,9 +10,9 @@ function Billetter() {
   const [forestillinger, setForestillinger] = useState([]);
   const [saeder, setSaeder] = useState([]);
 
-  const [kundeId, setKundeId] = useState("");
   const [forestillingId, setForestillingId] = useState("");
-  const [saedeId, setSaedeId] = useState("");
+  const [valgteSaedeIds, setValgteSaedeIds] = useState([]);
+  const [kunde, setKunde] = useState({ fornavn: "", efternavn: "", telefon_nr: "", email: "" });
 
   const [loading, setLoading] = useState(true);
   const [fejl, setFejl] = useState("");
@@ -44,28 +44,38 @@ function Billetter() {
   // Finder allerede solgte sæder til forestillingen
   const solgteSaeder = billetter.filter((billet) => String(billet.forestilling_id) === forestillingId).map((billet) => String(billet.saede_id));
 
-  // Viser kun sæder fra den valgte sal, som ikke er solgt
-  const ledigeSaeder = saeder.filter((saede) => valgtForestilling && String(saede.sal_id) === String(valgtForestilling.sal_id) && !solgteSaeder.includes(String(saede.id)));
+  const saederTilForestilling = saeder
+    .filter((saede) => valgtForestilling && String(saede.sal_id) === String(valgtForestilling.sal_id))
+    .sort((a, b) => a.raekke - b.raekke || a.nummer - b.nummer);
+  const saederPrRaekke = saederTilForestilling.reduce((raekker, saede) => {
+    (raekker[saede.raekke] ??= []).push(saede);
+    return raekker;
+  }, {});
+  const valgteSaeder = saederTilForestilling.filter((saede) => valgteSaedeIds.includes(String(saede.id)));
 
-  // Opretter en billet
-  async function opretBillet(e) {
+  async function handleOpretBillet(e) {
     e.preventDefault();
 
     setFejl("");
     setBesked("");
 
+    if (valgteSaedeIds.length === 0) {
+      setFejl("Vælg mindst ét ledigt sæde.");
+      return;
+    }
+
     try {
-      await opretBillet({
-        kunde_id: Number(kundeId),
+      await koebBilletMedNyKunde({
+        kunde,
         forestilling_id: Number(forestillingId),
-        saede_id: Number(saedeId),
+        saede_ids: valgteSaedeIds.map(Number),
       });
 
-      setBesked("Billetten er oprettet.");
+      setBesked(`${valgteSaedeIds.length} ${valgteSaedeIds.length === 1 ? "billet er oprettet" : "billetter er oprettet"}.`);
 
-      setKundeId("");
+      setKunde({ fornavn: "", efternavn: "", telefon_nr: "", email: "" });
       setForestillingId("");
-      setSaedeId("");
+      setValgteSaedeIds([]);
 
       await hentData();
     } catch (error) {
@@ -88,19 +98,35 @@ function Billetter() {
       <section className="opret-billet">
         <h2>Opret billet</h2>
 
-        <form onSubmit={opretBillet}>
+        <form onSubmit={handleOpretBillet}>
           <div className="form-group">
-            <label htmlFor="kunde">Kunde</label>
+            <label htmlFor="fornavn">Fornavn</label>
+            <input id="fornavn" value={kunde.fornavn} onChange={(e) => setKunde({ ...kunde, fornavn: e.target.value })} required />
+          </div>
 
-            <select id="kunde" value={kundeId} onChange={(e) => setKundeId(e.target.value)} required>
-              <option value="">Vælg kunde</option>
+          <div className="form-group">
+            <label htmlFor="efternavn">Efternavn</label>
+            <input id="efternavn" value={kunde.efternavn} onChange={(e) => setKunde({ ...kunde, efternavn: e.target.value })} required />
+          </div>
 
-              {kunder.map((kunde) => (
-                <option key={kunde.id} value={kunde.id}>
-                  {kunde.fornavn} {kunde.efternavn}
-                </option>
-              ))}
-            </select>
+          <div className="form-group">
+            <label htmlFor="telefon">Telefonnummer</label>
+            <input
+              id="telefon"
+              type="tel"
+              inputMode="numeric"
+              pattern="[0-9]{8}"
+              maxLength={8}
+              title="Telefonnummeret skal indeholde præcis 8 cifre."
+              value={kunde.telefon_nr}
+              onChange={(e) => setKunde({ ...kunde, telefon_nr: e.target.value })}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="email">Email</label>
+            <input id="email" type="email" value={kunde.email} onChange={(e) => setKunde({ ...kunde, email: e.target.value })} required />
           </div>
 
           <div className="form-group">
@@ -111,7 +137,7 @@ function Billetter() {
               value={forestillingId}
               onChange={(e) => {
                 setForestillingId(e.target.value);
-                setSaedeId("");
+                setValgteSaedeIds([]);
               }}
               required
             >
@@ -127,17 +153,51 @@ function Billetter() {
 
           <div className="form-group">
             <label htmlFor="saede">Sæde</label>
+            {!forestillingId && <p>Vælg en forestilling for at se sæderne.</p>}
+            {forestillingId && saederTilForestilling.length === 0 && <p>Der er ingen sæder i denne sal.</p>}
+            {Object.entries(saederPrRaekke).map(([raekke, raekkensSaeder]) => (
+              <div className="saede-raekke" key={raekke}>
+                <span className="saede-raekke-nr" aria-hidden="true">{raekke}</span>
+                <div className="saede-pladser">
+                  {raekkensSaeder.map((saede) => {
+                    const solgt = solgteSaeder.includes(String(saede.id));
+                    const valgt = valgteSaedeIds.includes(String(saede.id));
 
-            <select id="saede" value={saedeId} onChange={(e) => setSaedeId(e.target.value)} disabled={!forestillingId} required>
-              <option value="">Vælg ledigt sæde</option>
-
-              {ledigeSaeder.map((saede) => (
-                <option key={saede.id} value={saede.id}>
-                  Række {saede.raekke}, sæde {saede.nummer}
-                </option>
-              ))}
-              {forestillingId && ledigeSaeder.length === 0 && <option value="" disabled>Ingen ledige sæder</option>}
-            </select>
+                    return (
+                      <button
+                        aria-label={`Række ${saede.raekke}, sæde ${saede.nummer}${solgt ? ", solgt" : ""}`}
+                        aria-pressed={valgt}
+                        className={`saede-knap${solgt ? " saede-solgt" : ""}${valgt ? " saede-valgt" : ""}`}
+                        disabled={solgt}
+                        key={saede.id}
+                        onClick={() => {
+                          setFejl("");
+                          const saedeId = String(saede.id);
+                          if (valgteSaedeIds.includes(saedeId)) {
+                            setValgteSaedeIds(valgteSaedeIds.filter((id) => id !== saedeId));
+                          } else if (valgteSaedeIds.length >= 8) {
+                            setFejl("Du kan højst vælge 8 sæder til én forestilling.");
+                          } else {
+                            setValgteSaedeIds([...valgteSaedeIds, saedeId]);
+                          }
+                        }}
+                        type="button"
+                      >
+                        <span className="saede-ikon" aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="saede-raekke-nr" aria-hidden="true">{raekke}</span>
+              </div>
+            ))}
+            <p>{valgteSaedeIds.length}/8 sæder valgt</p>
+            {valgteSaeder.length > 0 && (
+              <p>
+                Valgte sæder: {valgteSaeder.map((saede) => `${saede.raekke}-${saede.nummer}`).join(", ")}
+              </p>
+            )}
+            <p className="saede-forklaring">Rød = solgt. Grøn = ledig.</p>
           </div>
 
           {fejl && <p className="fejl-besked">{fejl}</p>}
@@ -151,36 +211,42 @@ function Billetter() {
       <section className="solgte-billetter">
         <h2>Solgte billetter</h2>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Kunde</th>
-              <th>Film</th>
-              <th>Dato</th>
-              <th>Tidspunkt</th>
-              <th>Sal</th>
-              <th>Sæde</th>
-              <th>Pris</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {billetter.map((billet) => (
-              <tr key={billet.id}>
-                <td>{billet.kunde_navn}</td>
-                <td>{billet.film_titel}</td>
-                <td>{billet.dato}</td>
-                <td>{billet.starttid}</td>
-                <td>{billet.sal_nummer}</td>
-                <td>
-                  {billet.raekke}
-                  {billet.saedenummer}
-                </td>
-                <td>{billet.pris} kr.</td>
+        <div className="billetter-table-wrap">
+          <table className="billetter-table">
+            <thead>
+              <tr>
+                <th>Kunde</th>
+                <th>Film</th>
+                <th>Dato</th>
+                <th>Tidspunkt</th>
+                <th>Sal</th>
+                <th>Sæde</th>
+                <th>Pris</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+
+            <tbody>
+              {billetter.map((billet) => {
+                const kunde = kunder.find((kunde) => String(kunde.id) === String(billet.kunde_id));
+                const forestilling = forestillinger.find((forestilling) => String(forestilling.id) === String(billet.forestilling_id));
+                const saede = saeder.find((saede) => String(saede.id) === String(billet.saede_id));
+                const tidspunkt = forestilling ? new Date(forestilling.starttidspunkt) : null;
+
+                return (
+                  <tr key={billet.id}>
+                    <td>{kunde && `${kunde.fornavn} ${kunde.efternavn}`}</td>
+                    <td>{forestilling?.titel}</td>
+                    <td>{tidspunkt?.toLocaleDateString("da-DK")}</td>
+                    <td>{tidspunkt?.toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" })}</td>
+                    <td>{forestilling?.sal_navn}</td>
+                    <td>{saede && `Række ${saede.raekke}, sæde ${saede.nummer}`}</td>
+                    <td className="billet-pris">{billet.pris} kr.</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
 
         {billetter.length === 0 && <p>Der er endnu ikke solgt nogen billetter.</p>}
       </section>

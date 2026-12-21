@@ -21,6 +21,18 @@ export async function opretBillet(billetData) {
   return handleResponse(response);
 }
 
+export async function koebBilletMedNyKunde(data) {
+  const response = await fetch(`${API_URL}/ny-kunde`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  return handleResponse(response);
+}
+
 // Hent billetter til en bestemt forestilling
 export async function hentBilletterByForestillingId(forestillingId) {
   const response = await fetch(`${API_URL}/forestilling/${forestillingId}`);

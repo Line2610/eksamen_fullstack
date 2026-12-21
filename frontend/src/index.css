@@ -119,6 +119,219 @@ body {
   margin: 0;
 }
 
+.opret-billet {
+  max-width: 600px;
+}
+
+.opret-billet form > button[type="submit"] {
+  min-width: 180px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid #4567bd;
+  border-radius: 12px;
+  background: #29499f;
+  color: #f3f4f6;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.opret-billet form > button[type="submit"]:hover {
+  border-color: #6f8fe4;
+  background: #355bb8;
+  transform: translateY(-1px);
+}
+
+.opret-billet form > button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+.opret-billet form > button[type="submit"]:focus-visible {
+  outline: 3px solid #9db5ff;
+  outline-offset: 3px;
+}
+
+.billetter-side .form-group {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.billetter-side .form-group input,
+.billetter-side .form-group select {
+  min-height: 42px;
+  border: 1px solid #3b4252;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #17191f;
+  color: #f3f4f6;
+  font: inherit;
+}
+
+.billetter-side #forestilling {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23aab4c7' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 24px center;
+}
+
+.saede-raekke {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.saede-raekke-nr {
+  color: #aab4c7;
+  font-weight: 700;
+  text-align: center;
+}
+
+.saede-pladser {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.saede-knap {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #43c77a;
+  cursor: pointer;
+}
+
+.saede-knap:hover:not(:disabled) {
+  background: #173c2b;
+}
+
+.saede-knap.saede-valgt {
+  background: #29499f;
+  color: #ffffff;
+}
+
+.saede-knap.saede-solgt {
+  background: #461e22;
+  color: #ff6262;
+  cursor: not-allowed;
+}
+
+.saede-ikon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
+
+.saede-ikon::before {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 14px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 6px 6px 2px 2px;
+  content: "";
+}
+
+.saede-ikon::after {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  height: 7px;
+  border: 2px solid currentColor;
+  border-radius: 3px 3px 5px 5px;
+  content: "";
+}
+
+.saede-forklaring {
+  margin-top: 8px;
+}
+
+.solgte-billetter {
+  margin-top: 32px;
+}
+
+.solgte-billetter h2 {
+  margin-bottom: 16px;
+}
+
+.billetter-table-wrap {
+  overflow: hidden;
+  border: 1px solid #3b4252;
+  border-radius: 12px;
+  background: #1d2029;
+}
+
+.billetter-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: normal;
+}
+
+.billetter-table th:nth-child(1) { width: 17%; }
+.billetter-table th:nth-child(2) { width: 19%; }
+.billetter-table th:nth-child(3) { width: 12%; }
+.billetter-table th:nth-child(4) { width: 13%; }
+.billetter-table th:nth-child(5) { width: 10%; }
+.billetter-table th:nth-child(6) { width: 17%; }
+.billetter-table th:nth-child(7) { width: 12%; }
+
+.billetter-table th,
+.billetter-table td {
+  overflow-wrap: anywhere;
+}
+
+.billetter-table th,
+.billetter-table td {
+  padding: 9px 7px;
+  border-bottom: 1px solid #343a47;
+}
+
+.billetter-table th {
+  background: #252a36;
+  color: #f3f4f6;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.billetter-table td {
+  color: #d3d8e2;
+  font-size: 13px;
+}
+
+.billetter-table tbody tr:nth-child(even) {
+  background: #20232d;
+}
+
+.billetter-table tbody tr:hover {
+  background: #282e3c;
+}
+
+.billetter-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.billetter-table .billet-pris {
+  color: #f3f4f6;
+  font-weight: 700;
+}
+
 .forestilling-liste {
   display: grid;
   gap: 10px;
