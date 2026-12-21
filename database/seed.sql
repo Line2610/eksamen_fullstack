@@ -173,6 +173,56 @@ INSERT INTO public.forestillinger VALUES (57, 57, 7, '2027-02-01 15:30:00', 110.
 INSERT INTO public.forestillinger VALUES (58, 58, 8, '2027-02-01 17:00:00', 115.00);
 INSERT INTO public.forestillinger VALUES (59, 59, 9, '2027-02-01 18:30:00', 120.00);
 INSERT INTO public.forestillinger VALUES (60, 60, 10, '2027-02-01 20:00:00', 125.00);
+INSERT INTO public.forestillinger VALUES (61, 48, 6, '2027-01-18 14:30:00', 110.00);
+INSERT INTO public.forestillinger VALUES (62, 35, 5, '2027-01-19 11:00:00', 120.00);
+INSERT INTO public.forestillinger VALUES (63, 40, 4, '2027-01-19 14:30:00', 115.00);
+INSERT INTO public.forestillinger VALUES (64, 12, 8, '2027-01-19 18:00:00', 110.00);
+INSERT INTO public.forestillinger VALUES (65, 48, 4, '2027-01-19 21:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (66, 4, 3, '2027-01-20 14:30:00', 130.00);
+INSERT INTO public.forestillinger VALUES (67, 52, 1, '2027-01-21 11:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (68, 11, 7, '2027-01-21 14:30:00', 125.00);
+INSERT INTO public.forestillinger VALUES (69, 25, 10, '2027-01-21 14:30:00', 120.00);
+INSERT INTO public.forestillinger VALUES (70, 43, 1, '2027-01-22 18:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (71, 6, 4, '2027-01-22 21:00:00', 120.00);
+INSERT INTO public.forestillinger VALUES (72, 41, 6, '2027-01-23 14:30:00', 125.00);
+INSERT INTO public.forestillinger VALUES (73, 1, 10, '2027-01-23 21:00:00', 120.00);
+INSERT INTO public.forestillinger VALUES (74, 47, 2, '2027-01-24 14:30:00', 115.00);
+INSERT INTO public.forestillinger VALUES (75, 10, 3, '2027-01-24 18:00:00', 125.00);
+INSERT INTO public.forestillinger VALUES (76, 21, 10, '2027-01-24 18:00:00', 110.00);
+INSERT INTO public.forestillinger VALUES (77, 10, 4, '2027-01-24 21:00:00', 120.00);
+INSERT INTO public.forestillinger VALUES (78, 19, 2, '2027-01-25 11:00:00', 130.00);
+INSERT INTO public.forestillinger VALUES (79, 29, 7, '2027-01-25 11:00:00', 130.00);
+INSERT INTO public.forestillinger VALUES (80, 48, 8, '2027-01-25 11:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (81, 35, 10, '2027-01-25 11:00:00', 125.00);
+INSERT INTO public.forestillinger VALUES (82, 2, 1, '2027-01-25 14:30:00', 125.00);
+INSERT INTO public.forestillinger VALUES (83, 54, 7, '2027-01-25 14:30:00', 120.00);
+INSERT INTO public.forestillinger VALUES (84, 42, 7, '2027-01-25 21:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (85, 50, 5, '2027-01-26 11:00:00', 130.00);
+INSERT INTO public.forestillinger VALUES (86, 3, 6, '2027-01-26 11:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (87, 43, 1, '2027-01-26 14:30:00', 120.00);
+INSERT INTO public.forestillinger VALUES (88, 34, 2, '2027-01-26 14:30:00', 120.00);
+INSERT INTO public.forestillinger VALUES (89, 5, 5, '2027-01-26 14:30:00', 115.00);
+INSERT INTO public.forestillinger VALUES (90, 46, 2, '2027-01-26 18:00:00', 130.00);
+INSERT INTO public.forestillinger VALUES (91, 17, 6, '2027-01-26 18:00:00', 110.00);
+INSERT INTO public.forestillinger VALUES (92, 32, 7, '2027-01-26 18:00:00', 130.00);
+INSERT INTO public.forestillinger VALUES (93, 29, 6, '2027-01-27 14:30:00', 115.00);
+INSERT INTO public.forestillinger VALUES (94, 48, 3, '2027-01-27 18:00:00', 125.00);
+INSERT INTO public.forestillinger VALUES (95, 9, 7, '2027-01-27 18:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (96, 42, 10, '2027-01-27 21:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (97, 16, 10, '2027-01-28 14:30:00', 110.00);
+INSERT INTO public.forestillinger VALUES (98, 4, 4, '2027-01-28 18:00:00', 110.00);
+INSERT INTO public.forestillinger VALUES (99, 27, 6, '2027-01-29 11:00:00', 125.00);
+INSERT INTO public.forestillinger VALUES (100, 7, 2, '2027-01-29 18:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (101, 38, 4, '2027-01-29 21:00:00', 120.00);
+INSERT INTO public.forestillinger VALUES (102, 1, 7, '2027-01-30 11:00:00', 120.00);
+INSERT INTO public.forestillinger VALUES (103, 4, 8, '2027-01-30 18:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (104, 22, 8, '2027-01-31 14:30:00', 130.00);
+INSERT INTO public.forestillinger VALUES (105, 42, 4, '2027-01-31 18:00:00', 130.00);
+INSERT INTO public.forestillinger VALUES (106, 13, 9, '2027-01-31 21:00:00', 120.00);
+INSERT INTO public.forestillinger VALUES (107, 39, 1, '2027-02-01 14:30:00', 120.00);
+INSERT INTO public.forestillinger VALUES (108, 23, 10, '2027-02-01 14:30:00', 120.00);
+INSERT INTO public.forestillinger VALUES (109, 20, 3, '2027-02-01 18:00:00', 115.00);
+INSERT INTO public.forestillinger VALUES (110, 53, 2, '2027-02-01 21:00:00', 125.00);
 
 
 --
@@ -1588,7 +1638,7 @@ SELECT pg_catalog.setval('public.film_id_seq', 60, true);
 -- Name: forestillinger_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.forestillinger_id_seq', 60, true);
+SELECT pg_catalog.setval('public.forestillinger_id_seq', 110, true);
 
 
 --
