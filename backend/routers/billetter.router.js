@@ -7,5 +7,6 @@ billetterRouter.get("/billetter", billetterController.getAllBilletter);
 billetterRouter.get("/billetter/:id", billetterController.getBilletById);
 billetterRouter.post("/billetter", billetterController.createBillet);
 billetterRouter.delete("/billetter/:id", billetterController.deleteBillet);
+billetterRouter.get("/billetter/forestilling/:forestillingId", billetterController.getBilletterByForestillingId);
 
 export default billetterRouter;
