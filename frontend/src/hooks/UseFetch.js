@@ -12,8 +12,10 @@ export default function useFetch(fetchFunction) {
     try {
       const result = await fetchFunction();
       setData(result);
+      return result;
     } catch (err) {
       setError(err.message || "Der opstod en fejl");
+      return null;
     } finally {
       setLoading(false);
     }
@@ -27,6 +29,7 @@ export default function useFetch(fetchFunction) {
     data,
     loading,
     error,
+    setData,
     refetch: hentData,
   };
 }

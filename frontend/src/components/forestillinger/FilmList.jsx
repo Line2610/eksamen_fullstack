@@ -28,7 +28,7 @@ export default function ForestillingList({ sale, forestillinger, valgtDato }) {
   return (
     <div className="sale-oversigt">
       {sale.map((sal) => {
-        const salensForestillinger = filtreredeForestillinger.filter((forestilling) => forestilling.sal_id === sal.id);
+        const salensForestillinger = filtreredeForestillinger.filter((forestilling) => String(forestilling.sal_id) === String(sal.id));
 
         return (
           <div className="sal" key={sal.id}>

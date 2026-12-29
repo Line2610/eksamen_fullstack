@@ -11,7 +11,6 @@ const tomFilm = {
   beskrivelse: "",
   varighed_min: "",
   premiere: "",
-  standardpris: "",
 };
 
 export default function Filmoversigt() {
