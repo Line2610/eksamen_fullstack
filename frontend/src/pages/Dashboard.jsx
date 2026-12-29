@@ -153,7 +153,6 @@ export default function Dashboard() {
                 <th>Film</th>
                 <th>Sal</th>
                 <th>Starttidspunkt</th>
-                <th>Pris</th>
               </tr>
             </thead>
             <tbody>
@@ -167,7 +166,6 @@ export default function Dashboard() {
                     <td>{forestilling.titel}</td>
                     <td>{forestilling.sal_navn}</td>
                     <td>{formaterTidspunkt(forestilling.starttidspunkt)}</td>
-                    <td>{forestilling.pris} kr</td>
                   </tr>
                 ))
               )}
