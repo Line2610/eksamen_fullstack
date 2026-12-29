@@ -1,0 +1,107 @@
+import { useState, useEffect } from "react";
+import { hentAlleForestillinger } from "../services/forestillingService";
+import { hentAlleSale } from "../services/saleService";
+
+export default function Forestillinger() {
+  const [forestillinger, setForestillinger] = useState([]);
+  const [sale, setSale] = useState([]);
+  const [valgtDato, setValgtDato] = useState(new Date().toLocaleDateString("en-CA"));
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Hent forestillinger og sale fra backend
+  useEffect(() => {
+    async function hentData() {
+      try {
+        const [forestillingsData, salData] = await Promise.all([hentAlleForestillinger(), hentAlleSale()]);
+
+        setForestillinger(forestillingsData);
+        setSale(salData);
+
+        const datoer = [...new Set(
+          forestillingsData.map((forestilling) =>
+            new Date(forestilling.starttidspunkt).toLocaleDateString("en-CA"),
+          ),
+        )].sort();
+        const idag = new Date().toLocaleDateString("en-CA");
+        if (datoer.length > 0 && !datoer.includes(idag)) {
+          setValgtDato(datoer[0]);
+        }
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    hentData();
+  }, []);
+
+  // Filtrer forestillinger efter valgt dato
+  const filtreredeForestillinger = forestillinger.filter((forestilling) => {
+    const dato = new Date(forestilling.starttidspunkt).toLocaleDateString("en-CA");
+
+    return dato === valgtDato;
+  });
+
+  // Vis start- og sluttidspunkt
+  function visTidspunkt(forestilling) {
+    const start = new Date(forestilling.starttidspunkt);
+
+    const slut = new Date(start.getTime() + forestilling.varighed_min * 60000);
+
+    const formatTid = (dato) =>
+      dato.toLocaleTimeString("da-DK", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+
+    return `${formatTid(start)} - ${formatTid(slut)}`;
+  }
+
+  if (loading) {
+    return <p>Henter forestillinger...</p>;
+  }
+
+  if (error) {
+    return <p>Der opstod en fejl: {error}</p>;
+  }
+
+  return (
+    <section>
+      <h1>Forestillinger</h1>
+
+      <div className="dato-vaelger">
+        <label htmlFor="dato">Vælg dato:</label>
+
+        <input type="date" id="dato" value={valgtDato} onChange={(e) => setValgtDato(e.target.value)} />
+      </div>
+
+      <div className="sale-oversigt">
+        {sale.map((sal) => {
+          const salensForestillinger = filtreredeForestillinger.filter((forestilling) => forestilling.sal_id === sal.id);
+
+          return (
+            <div className="sal" key={sal.id}>
+              <h2>{sal.navn}</h2>
+
+              {salensForestillinger.length === 0 ? (
+                <p>Ingen forestillinger denne dag.</p>
+              ) : (
+                <div className="forestilling-liste">
+                  {salensForestillinger.map((forestilling) => (
+                    <div className="forestilling-kort" key={forestilling.id}>
+                      <h3>{forestilling.titel}</h3>
+
+                      <p>{visTidspunkt(forestilling)}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

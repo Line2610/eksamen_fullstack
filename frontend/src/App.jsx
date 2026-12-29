@@ -1,17 +1,18 @@
-import { useState } from "react";
-import Sidebar from "./components/Sidebar";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Filmoversigt from "./pages/Filmoversigt";
+import Forestillinger from "./pages/Forestillinger";
+import Sidebar from "./components/Sidebar.jsx";
 
 function App() {
-  const [activePage, setActivePage] = useState("film");
-
   return (
-    <div className="app-layout">
-      <Sidebar activePage={activePage} onPageChange={setActivePage} />
-      <main className="main-content">
-        {activePage === "film" ? <Filmoversigt /> : <p>Vælg en side i menuen.</p>}
-      </main>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Sidebar />}>
+          <Route path="film" element={<Filmoversigt />} />
+          <Route path="forestillinger" element={<Forestillinger />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
