@@ -25,10 +25,13 @@ export default function Forestillinger() {
 
   // Hent forestillinger og sale fra backend
   useEffect(() => {
+    let aktiv = true;
+
     async function hentData() {
       try {
         const [filmData, forestillingsData, salData] = await Promise.all([hentAlleFilm(), hentAlleForestillinger(), hentAlleSale()]);
 
+        if (!aktiv) return;
         setFilm(filmData);
         setForestillinger(forestillingsData);
         setSale(salData);
@@ -39,21 +42,33 @@ export default function Forestillinger() {
           setValgtDato(datoer[0]);
         }
       } catch (error) {
-        setError(error.message);
+        if (aktiv) setError(error.message);
       } finally {
-        setLoading(false);
+        if (aktiv) setLoading(false);
       }
     }
 
     hentData();
+
+    const intervalId = window.setInterval(async () => {
+      try {
+        const forestillingsData = await hentAlleForestillinger();
+        if (!aktiv) return;
+        setForestillinger(forestillingsData);
+        setError("");
+      } catch (error) {
+        if (aktiv) setError(`Kunne ikke opdatere forestillinger: ${error.message}`);
+      }
+    }, 5000);
+
+    return () => {
+      aktiv = false;
+      window.clearInterval(intervalId);
+    };
   }, []);
 
   if (loading) {
     return <p>Henter forestillinger...</p>;
-  }
-
-  if (error) {
-    return <p>Der opstod en fejl: {error}</p>;
   }
 
   return (
@@ -71,6 +86,7 @@ export default function Forestillinger() {
         </div>
       </header>
 
+      {error && <p role="alert">Der opstod en fejl: {error}</p>}
       <ForestillingList sale={sale} forestillinger={forestillinger} valgtDato={valgtDato} />
     </section>
   );

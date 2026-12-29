@@ -1,4 +1,5 @@
-export const API_BASE = "http://localhost:3000";
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.trim();
+export const API_BASE = (configuredApiBase || "http://localhost:3000").replace(/\/+$/, "");
 
 // Fælles håndtering fra backend
 export async function handleResponse(response) {

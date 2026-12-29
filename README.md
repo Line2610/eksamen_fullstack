@@ -68,9 +68,11 @@ http://localhost:5173
 
 Frontenden kommunikerer med backenden via HTTP-requests til backendens API-endpoints.
 
-For at forbindelsen fungerer, skal backenden være startet, og frontendens requests skal pege på den korrekte backend-URL og port.
+For at flere frontends kan dele data, skal de alle pege på den samme backend, og den backend skal bruge den samme PostgreSQL-database. Hvis hver frontend bruger sin egen backend på `localhost`, får hver klient typisk vist data fra sin egen database.
 
-Hvis backenden kører på http://localhost:3000, skal frontendens API-kald bruge denne adresse sammen med de relevante endpoints.
+Frontendens backend-adresse kan sættes i `frontend/.env`. Kopiér `frontend/.env.example`, og sæt `VITE_API_BASE_URL` til backendens adresse. På samme computer bruges `http://localhost:3000`; på andre computere skal adressen pege på computeren eller serveren, hvor den fælles backend kører, eksempelvis `http://192.168.1.10:3000`. Genstart Vite, når `.env` ændres.
+
+Forestillingssiden henter automatisk listen igen hvert femte sekund, så forestillinger oprettet fra en anden frontend vises uden manuel genindlæsning, når alle klienter bruger samme backend.
 
 Når både frontend og backend kører, kan der udvikles på frontenden. Ændringer i React-koden opdateres automatisk i browseren via Vites udviklingsserver.
 
@@ -306,6 +308,7 @@ biograf/
 │ ├── public/
 │ ├── src/
 │ ├── index.html
+│ ├── .env.example
 │ ├── package.json
 │ ├── package-lock.json
 │ ├── eslint.config.js
