@@ -66,7 +66,8 @@ CREATE TABLE public.film (
     alder character varying(50) NOT NULL,
     beskrivelse character varying(200) NOT NULL,
     varighed_min integer CONSTRAINT film_varighed_not_null NOT NULL,
-    premiere date NOT NULL
+    premiere date NOT NULL,
+    standardpris numeric(8,2) NOT NULL CHECK (standardpris > 0)
 );
 
 
@@ -105,8 +106,7 @@ CREATE TABLE public.forestillinger (
     id integer NOT NULL,
     film_id integer NOT NULL,
     sal_id integer NOT NULL,
-    starttidspunkt timestamp without time zone NOT NULL,
-    pris numeric(8,2) NOT NULL
+    starttidspunkt timestamp without time zone NOT NULL
 );
 
 
@@ -432,4 +432,3 @@ ALTER TABLE ONLY public.film_genrer
 --
 
 \unrestrict nQleKx5guRXemSGvqrPgytYiCHKWaUpEydJI9mRRUmNTDecwzYK8DOQPA26rRdT
-

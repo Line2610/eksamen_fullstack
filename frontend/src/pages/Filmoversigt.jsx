@@ -6,8 +6,9 @@ const tomFilm = {
   titel: "",
   alder: "Tilladt for alle",
   beskrivelse: "",
-  starttidspunkt: "",
+  varighed_min: "",
   premiere: "",
+  standardpris: "",
 };
 
 function formaterDato(dato) {
@@ -117,7 +118,7 @@ export default function Filmoversigt() {
       <header className="film-page-header">
         <div>
           <h1>Filmoversigt</h1>
-          <p>Se film og deres genrer samlet. Genrer ændres, når du redigerer en film.</p>
+          <p>Se film og deres genrer samlet.</p>
         </div>
         <button
           className="film-button film-button-primary"
@@ -229,14 +230,21 @@ export default function Filmoversigt() {
                   <option>Tilladt for børn over 15 år</option>
                 </select>
               </label>
-
               <label>
-                Starttidspunkt
-                <input required type="time" value={nyFilm.starttidspunkt} onChange={(event) => setNyFilm({ ...nyFilm, starttidspunkt: event.target.value })} />
+                Beskrivelse
+                <textarea required maxLength="200" rows="3" value={nyFilm.beskrivelse} onChange={(event) => setNyFilm({ ...nyFilm, beskrivelse: event.target.value })} />
+              </label>
+              <label>
+                Varighed (minutter)
+                <input required type="number" min="1" step="1" value={nyFilm.varighed_min} onChange={(event) => setNyFilm({ ...nyFilm, varighed_min: event.target.value })} />
               </label>
               <label>
                 Premiere
                 <input required type="date" value={nyFilm.premiere} onChange={(event) => setNyFilm({ ...nyFilm, premiere: event.target.value })} />
+              </label>
+              <label>
+                Standardpris pr. billet (kr.)
+                <input required type="number" min="0.01" step="0.01" value={nyFilm.standardpris} onChange={(event) => setNyFilm({ ...nyFilm, standardpris: event.target.value })} />
               </label>
               <fieldset>
                 <legend>Genrer</legend>

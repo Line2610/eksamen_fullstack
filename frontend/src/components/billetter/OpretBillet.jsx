@@ -2,7 +2,7 @@ import KundeFormular from "./KundeFormular";
 import ForestillingSelect from "./ForestillingSelect";
 import SaedeVaelger from "./SaedeVaelger";
 
-function OpretBillet({ kunde, setKunde, forestillinger, forestillingId, onChangeForestilling, saederPrRaekke, solgteSaeder, valgteSaedeIds, valgteSaeder, onToggleSaede, onSubmit, fejl, besked }) {
+function OpretBillet({ kunde, setKunde, forestillinger, forestillingId, valgtForestilling, onChangeForestilling, saederPrRaekke, solgteSaeder, valgteSaedeIds, valgteSaeder, onToggleSaede, onSubmit, fejl, besked }) {
   return (
     <section className="opret-billet">
       <h2>Opret billet</h2>
@@ -11,6 +11,8 @@ function OpretBillet({ kunde, setKunde, forestillinger, forestillingId, onChange
         <KundeFormular kunde={kunde} setKunde={setKunde} />
 
         <ForestillingSelect forestillinger={forestillinger} forestillingId={forestillingId} onChange={onChangeForestilling} />
+
+        {valgtForestilling && <p className="billetpris">Billetpris: {Number(valgtForestilling.film_standardpris).toLocaleString("da-DK", { minimumFractionDigits: 2 })} kr. pr. billet</p>}
 
         <SaedeVaelger forestillingId={forestillingId} saederPrRaekke={saederPrRaekke} solgteSaeder={solgteSaeder} valgteSaedeIds={valgteSaedeIds} valgteSaeder={valgteSaeder} onToggleSaede={onToggleSaede} />
 

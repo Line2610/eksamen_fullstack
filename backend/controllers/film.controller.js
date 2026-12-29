@@ -16,7 +16,13 @@ export async function getFilmById(req, res) {
 }
 
 export async function createFilm(req, res) {
-  const film = await filmRepository.createFilm(req.body);
+  const { standardpris } = req.body;
+  const pris = Number(standardpris);
+  if ((typeof standardpris !== "number" && typeof standardpris !== "string") || !String(standardpris).trim() || !Number.isFinite(pris) || pris <= 0) {
+    throw new HTTPError(400, "Filmens standardpris skal være større end 0");
+  }
+
+  const film = await filmRepository.createFilm({ ...req.body, standardpris: pris });
   res.status(201).json(film);
 }
 

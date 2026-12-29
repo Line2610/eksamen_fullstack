@@ -53,7 +53,7 @@ Når et svar kommer tilbage:
 
 ## Backendens services
 
-FUNKTION opretForestilling(filmId, salId, starttidspunkt, pris)
+FUNKTION opretForestilling(filmId, salId, starttidspunkt)
 
     Hvis film ikke findes
         Send fejlkode 404 "Film ikke fundet"
@@ -102,47 +102,53 @@ FUNKTION sletFilm(filmId)
     Returner den slettede film
 
 
-FUNKTION koebBillet(forestillingId, saedeId, kundeId)
+FUNKTION koebBilletMedNyKunde(kunde, forestillingId, saedeIds)
+
+    Hvis kundeoplysninger mangler
+        Send fejlkode 400 "Udfyld kundeoplysninger"
+
+    Hvis der ikke er valgt mellem 1 og 8 forskellige sæder
+        Send fejlkode 400 "Vælg mellem 1 og 8 sæder"
+
+    Start database-transaktion
 
     Hvis forestilling ikke findes
         Send fejlkode 404 "Forestilling ikke fundet"
 
-    Hvis sæde ikke findes
-        Send fejlkode 404 "Sæde ikke fundet"
-
-    Hvis kunde ikke findes
-        Send fejlkode 404 "Kunde ikke fundet"
+    Hent filmens standardpris via forestillingen
 
     Hvis forestilling er startet eller afsluttet
         Send fejlkode 400 "Forestillingen er startet eller afsluttet"
+
+    Hvis et eller flere sæder ikke findes
+        Send fejlkode 404 "Sæde ikke fundet"
 
     Hvis sædet ikke tilhører den sal,
     som forestillingen foregår i
         Send fejlkode 400 "Sædet tilhører ikke salen"
 
     Hvis sædet allerede er solgt til forestillingen
+        Rul database-transaktionen tilbage
         Send fejlkode 409 "Sædet er allerede solgt"
 
-    Hvis kunden allerede har 8 billetter til forestillingen
-        Send fejlkode 409 "Kunden må højst købe 8 billetter"
-
+    Opret kunde
 
     Hvis samme sæde forsøges købt samtidig fra to frontends
         Kontrollér i backenden om sædet allerede er solgt
 
         Hvis sædet allerede er solgt
-            Afbryd transaktionen
+            Rul database-transaktionen tilbage
             Send fejlkode 409 "Sædet er allerede solgt"
 
-    Opret billet
+    Opret en billet for hvert sæde med filmens standardpris
 
-    Hvis oprettelsen lykkes
+    Hvis alle billetter oprettes
         Gem database-transaktionen
 
-    Hvis oprettelsen fejler
+    Hvis en oprettelse fejler
         Rul database-transaktionen tilbage
 
-    Returner den oprettede billet
+    Returner kunden og de oprettede billetter
 
 FUNKTION tilfoejGenreTilFilm(filmId, genreId)
 
