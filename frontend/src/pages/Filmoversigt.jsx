@@ -117,7 +117,7 @@ export default function Filmoversigt() {
       <header className="film-page-header">
         <div>
           <h1>Filmoversigt</h1>
-          <p>Se film og deres genrer samlet. Genrer ændres, når du redigerer en film.</p>
+          <p>Se film og deres genrer samlet.</p>
         </div>
         <button
           className="film-button film-button-primary"

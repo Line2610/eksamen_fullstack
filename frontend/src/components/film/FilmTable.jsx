@@ -56,10 +56,6 @@ export default function FilmTable({ film, onDelete }) {
 
                 <td>
                   <div className="film-actions">
-                    <button className="film-action" type="button" disabled>
-                      Rediger
-                    </button>
-
                     <button className="film-action" type="button" onClick={() => onDelete(filmen)}>
                       Slet
                     </button>
