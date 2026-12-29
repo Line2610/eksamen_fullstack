@@ -15,11 +15,11 @@ export async function getFilmById(id) {
 }
 
 export async function createFilm(data) {
-  const { titel, alder, beskrivelse, varighed_min, premiere } = data;
+  const { titel, alder, beskrivelse, varighed_min, premiere, standardpris } = data;
 
   const result = await pool.query(
-    "INSERT INTO film (titel, alder, beskrivelse, varighed_min, premiere) VALUES ($1, $2, $3, $4, $5) RETURNING *",
-    [titel, alder, beskrivelse, varighed_min, premiere],
+    "INSERT INTO film (titel, alder, beskrivelse, varighed_min, premiere, standardpris) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *",
+    [titel, alder, beskrivelse, varighed_min, premiere, standardpris],
   );
   return result.rows[0];
 }

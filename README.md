@@ -18,10 +18,12 @@ Projektet er et administrationssystem, som bruges til biografens interne brug. D
 
 Systemet er målrettet medarbejdere og fungerer ikke som en offentlig selvbetjening, hvor biografens gæster selv finder og booker billetter.
 
+Standardprisen sættes, når en film oprettes. Ved billetkøb hentes prisen via den valgte forestilling og gemmes på hver billet, så solgte billetter beholder den pris, der gjaldt ved købet. Forestillinger har ikke deres egen pris.
+
 Medarbejdere kan blandt andet bruge systemet til at:
 
 - Administrere film og tilknytte genrer.
-- Oprette og vedligeholde forestillinger med film, sal, starttidspunkt og pris.
+- Oprette og vedligeholde forestillinger med film, sal og starttidspunkt.
 - Administrere biografens sale og sæder.
 - Oprette og hente kundeoplysninger.
 - Registrere og administrere billetsalg til forestillinger.
@@ -144,6 +146,8 @@ Giv databasen navnet biograf, og gem.
 - seed.sql
 
 Kontrollér under Schemas → public → Tables, at tabellerne er oprettet korrekt.
+
+Hvis databasen allerede er oprettet med den tidligere struktur, skal du i stedet køre `database/migrations/20261229_add_film_standardpris.sql` én gang. Migrationen tilføjer standardpris pr. film og bevarer de priser, der allerede er gemt på solgte billetter.
 
 3. Opsætning af .env
 
@@ -291,6 +295,8 @@ biograf/
 │ └── package-lock.json
 │
 ├── database/
+│ ├── migrations/
+│ │ └── 20261229_add_film_standardpris.sql
 │ ├── schema.sql
 │ └── seed.sql
 │
@@ -334,7 +340,7 @@ Genrer: Indeholder de forskellige filmgenrer.
 
 Film_genrer: Forbinder film med deres tilhørende genrer.
 
-Forestillinger: Indeholder biografens filmforestillinger med tidspunkt, sal og pris.
+Forestillinger: Indeholder biografens filmforestillinger med tidspunkt og sal.
 
 Sale: Indeholder biografens sale.
 
@@ -387,8 +393,7 @@ Alle endpoints tilgås lokalt via `http://localhost:3000`.
 | ------ | ------------------------------------------ | ------------------------------------------------------------------------ |
 | GET    | `/billetter`                               | Henter alle solgte billetter.                                            |
 | GET    | `/billetter/:id`                           | Henter en bestemt billet.                                                |
-| POST   | `/billetter`                               | Registrerer et billetsalg til en eksisterende kunde.                     |
-| POST   | `/billetter/ny-kunde`                      | Opretter en kunde og køber billetter i samme transaktion.                 |
+| POST   | `/billetter/ny-kunde`                      | Opretter en kunde og køber billetter til filmens standardpris i samme transaktion. |
 | DELETE | `/billetter/:id`                           | Sletter en billet.                                                       |
 | GET    | `/billetter/forestilling/:forestillingId`  | Henter billetter til en bestemt forestilling.                            |
 
@@ -398,7 +403,7 @@ Alle endpoints tilgås lokalt via `http://localhost:3000`.
 | ------ | ----------- | ------------------------------- |
 | GET    | `/film`     | Henter alle film.       |
 | GET    | `/film/:id` | Henter en bestemt film. |
-| POST   | `/film`     | Opretter en ny film.    |
+| POST   | `/film`     | Opretter en film med en standardpris pr. billet. |
 | DELETE | `/film/:id` | Sletter en film.        |
 
 ### Film_genrer
@@ -442,10 +447,12 @@ Der findes ikke separate endpoints til oprettelse, ændring eller sletning af ku
 
 ### Database
 
-Projektets SQL-filer findes i mappen backend/database/.
+Projektets SQL-filer findes i mappen database/.
 
-schema.sql – indeholder oprettelsen af databasens tabeller og relationer.
+schema.sql – indeholder oprettelsen af databasens tabeller og relationer, herunder filmens standardpris og billetprisen.
 
 seed.sql – indeholder projektets testdata.
+
+migrations/20261229_add_film_standardpris.sql – tilføjer standardpris til film i databaser, der er oprettet med den tidligere struktur. Kør den kun én gang på en eksisterende database.
 
 Databasens E/R-diagram findes i docs-mappen og viser tabeller, felter, datatyper, primærnøgler og fremmednøgler.

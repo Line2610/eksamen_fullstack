@@ -143,6 +143,8 @@ function Billetter() {
         kunde={kunde}
         setKunde={setKunde}
         forestillinger={forestillinger}
+        forestillingId={forestillingId}
+        valgtForestilling={valgtForestilling}
         onChangeForestilling={(id) => {
           setForestillingId(id);
           setValgteSaedeIds([]);
