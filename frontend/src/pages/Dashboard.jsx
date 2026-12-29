@@ -129,18 +129,6 @@ export default function Dashboard() {
               <FaArrowRight aria-hidden="true" />
             </span>
           </Link>
-          <Link className="dashboard-shortcut" to="/sale">
-            <span className="shortcut-icon">
-              <SiGoogleclassroom aria-hidden="true" />
-            </span>
-            <span className="shortcut-text">
-              <strong>Sale</strong>
-              <small>Administrer biografens sale</small>
-            </span>
-            <span className="shortcut-arrow">
-              <FaArrowRight aria-hidden="true" />
-            </span>
-          </Link>
         </div>
       </section>
 
