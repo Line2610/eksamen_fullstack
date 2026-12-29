@@ -149,6 +149,8 @@ Kontrollér under Schemas → public → Tables, at tabellerne er oprettet korre
 
 Hvis databasen allerede er oprettet med den tidligere struktur, skal du i stedet køre `database/migrations/20261229_add_film_standardpris.sql` én gang. Migrationen tilføjer standardpris pr. film og bevarer de priser, der allerede er gemt på solgte billetter.
 
+Hvis oprettelse af forestillinger fejler med en duplicate key-fejl på `forestillinger_pkey`, skal du køre `database/migrations/20261229_sync_forestillinger_id_sequence.sql` én gang. Den synkroniserer forestillingernes id-sekvens med de eksisterende id'er uden at ændre forestillingerne.
+
 3. Opsætning af .env
 
 Backenden bruger en .env-fil til at håndtere forbindelsen til databasen.
@@ -214,80 +216,80 @@ biograf/
 │
 ├── api-test/
 │ └── biograf/
-│     ├── billetter/
-│     │   ├── folder.yml
-│     │   ├── Delete billet.yml
-│     │   ├── Get all billetter.yml
-│     │   └── Get single billet.yml
-│     ├── film/
-│     │   ├── folder.yml
-│     │   ├── Create film.yml
-│     │   ├── Delete film.yml
-│     │   ├── Get all film.yml
-│     │   └── Get single film.yml
-│     ├── filmGenrer/
-│     │   ├── folder.yml
-│     │   ├── Add filmgenrer.yml
-│     │   ├── Get all filmGenrer.yml
-│     │   └── Get single filmGenrer.yml
-│     ├── forestillinger/
-│     │   ├── folder.yml
-│     │   ├── Get all forestillinger.yml
-│     │   └── Get single forestilling.yml
-│     ├── genrer/
-│     │   ├── folder.yml
-│     │   ├── Get all genrer.yml
-│     │   └── Get single genrer.yml
-│     ├── kunder/
-│     │   ├── folder.yml
-│     │   ├── Get all kunder.yml
-│     │   ├── Get single kunde.yml
-│     │   └── Get single saede.yml
-│     ├── saeder/
-│     │   ├── folder.yml
-│     │   ├── Get all saeder.yml
-│     │   ├── Get saeder by sal id.yml
-│     │   └── Get single saede.yml
-│     ├── sale/
-│     │   ├── folder.yml
-│     │   ├── Get all sale.yml
-│     │   └── Get single sal.yml
-│     └── opencollection.yml
+│ ├── billetter/
+│ │ ├── folder.yml
+│ │ ├── Delete billet.yml
+│ │ ├── Get all billetter.yml
+│ │ └── Get single billet.yml
+│ ├── film/
+│ │ ├── folder.yml
+│ │ ├── Create film.yml
+│ │ ├── Delete film.yml
+│ │ ├── Get all film.yml
+│ │ └── Get single film.yml
+│ ├── filmGenrer/
+│ │ ├── folder.yml
+│ │ ├── Add filmgenrer.yml
+│ │ ├── Get all filmGenrer.yml
+│ │ └── Get single filmGenrer.yml
+│ ├── forestillinger/
+│ │ ├── folder.yml
+│ │ ├── Get all forestillinger.yml
+│ │ └── Get single forestilling.yml
+│ ├── genrer/
+│ │ ├── folder.yml
+│ │ ├── Get all genrer.yml
+│ │ └── Get single genrer.yml
+│ ├── kunder/
+│ │ ├── folder.yml
+│ │ ├── Get all kunder.yml
+│ │ ├── Get single kunde.yml
+│ │ └── Get single saede.yml
+│ ├── saeder/
+│ │ ├── folder.yml
+│ │ ├── Get all saeder.yml
+│ │ ├── Get saeder by sal id.yml
+│ │ └── Get single saede.yml
+│ ├── sale/
+│ │ ├── folder.yml
+│ │ ├── Get all sale.yml
+│ │ └── Get single sal.yml
+│ └── opencollection.yml
 │
 ├── backend/
 │ ├── controllers/
-│ │   ├── billetter.controller.js
-│ │   ├── film.controller.js
-│ │   ├── filmGenrer.controller.js
-│ │   ├── forestillinger.controller.js
-│ │   ├── genrer.controller.js
-│ │   ├── kunder.controller.js
-│ │   ├── saeder.controller.js
-│ │   └── sale.controller.js
+│ │ ├── billetter.controller.js
+│ │ ├── film.controller.js
+│ │ ├── filmGenrer.controller.js
+│ │ ├── forestillinger.controller.js
+│ │ ├── genrer.controller.js
+│ │ ├── kunder.controller.js
+│ │ ├── saeder.controller.js
+│ │ └── sale.controller.js
 │ ├── errorhandling/
-│ │   ├── Errorhandling.js
-│ │   └── HTTPError.js
+│ │ ├── Errorhandling.js
+│ │ └── HTTPError.js
 │ ├── repositories/
-│ │   ├── billetter.repository.js
-│ │   ├── film.repository.js
-│ │   ├── filmGenrer.repository.js
-│ │   ├── forestillinger.repository.js
-│ │   ├── genrer.repository.js
-│ │   ├── kunder.repository.js
-│ │   ├── saeder.repository.js
-│ │   └── sale.repository.js
+│ │ ├── billetter.repository.js
+│ │ ├── film.repository.js
+│ │ ├── filmGenrer.repository.js
+│ │ ├── forestillinger.repository.js
+│ │ ├── genrer.repository.js
+│ │ ├── kunder.repository.js
+│ │ ├── saeder.repository.js
+│ │ └── sale.repository.js
 │ ├── routers/
-│ │   ├── billetter.router.js
-│ │   ├── film.router.js
-│ │   ├── filmGenrer.router.js
-│ │   ├── forestillinger.router.js
-│ │   ├── genrer.router.js
-│ │   ├── kunder.router.js
-│ │   ├── saeder.router.js
-│ │   └── sale.router.js
+│ │ ├── billetter.router.js
+│ │ ├── film.router.js
+│ │ ├── filmGenrer.router.js
+│ │ ├── forestillinger.router.js
+│ │ ├── genrer.router.js
+│ │ ├── kunder.router.js
+│ │ ├── saeder.router.js
+│ │ └── sale.router.js
 │ ├── services/
-│ │   ├── filmGenrer.service.js
-│ │   └── købBillet.service.js
+│ │ ├── filmGenrer.service.js
+│ │ └── købBillet.service.js
 │ ├── .env.example
 │ ├── app.js
 │ ├── db.js
@@ -389,42 +391,42 @@ Alle endpoints tilgås lokalt via `http://localhost:3000`.
 
 ### Billetter
 
-| Method | Route                                      | Beskrivelse                                                              |
-| ------ | ------------------------------------------ | ------------------------------------------------------------------------ |
-| GET    | `/billetter`                               | Henter alle solgte billetter.                                            |
-| GET    | `/billetter/:id`                           | Henter en bestemt billet.                                                |
-| POST   | `/billetter/ny-kunde`                      | Opretter en kunde og køber billetter til filmens standardpris i samme transaktion. |
-| DELETE | `/billetter/:id`                           | Sletter en billet.                                                       |
-| GET    | `/billetter/forestilling/:forestillingId`  | Henter billetter til en bestemt forestilling.                            |
+| Method | Route                                     | Beskrivelse                                                                        |
+| ------ | ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| GET    | `/billetter`                              | Henter alle solgte billetter.                                                      |
+| GET    | `/billetter/:id`                          | Henter en bestemt billet.                                                          |
+| POST   | `/billetter/ny-kunde`                     | Opretter en kunde og køber billetter til filmens standardpris i samme transaktion. |
+| DELETE | `/billetter/:id`                          | Sletter en billet.                                                                 |
+| GET    | `/billetter/forestilling/:forestillingId` | Henter billetter til en bestemt forestilling.                                      |
 
 ### Film
 
-| Method | Route       | Beskrivelse                     |
-| ------ | ----------- | ------------------------------- |
-| GET    | `/film`     | Henter alle film.       |
-| GET    | `/film/:id` | Henter en bestemt film. |
+| Method | Route       | Beskrivelse                                      |
+| ------ | ----------- | ------------------------------------------------ |
+| GET    | `/film`     | Henter alle film.                                |
+| GET    | `/film/:id` | Henter en bestemt film.                          |
 | POST   | `/film`     | Opretter en film med en standardpris pr. billet. |
-| DELETE | `/film/:id` | Sletter en film.        |
+| DELETE | `/film/:id` | Sletter en film.                                 |
 
 ### Film_genrer
 
-| Method | Route                                      | Beskrivelse                                    |
-| ------ | ------------------------------------------ | ---------------------------------------------- |
+| Method | Route                       | Beskrivelse                                    |
+| ------ | --------------------------- | ---------------------------------------------- |
 | GET    | `/film-genrer`              | Henter alle relationer mellem film og genrer.  |
 | GET    | `/film-genrer/film/:filmId` | Henter alle genrer tilknyttet en bestemt film. |
 | POST   | `/film-genrer/film/:filmId` | Tilføjer en genre til en bestemt film.         |
 
 ### Genrer
 
-| Method | Route         | Beskrivelse                      |
-| ------ | ------------- | -------------------------------- |
+| Method | Route         | Beskrivelse              |
+| ------ | ------------- | ------------------------ |
 | GET    | `/genrer`     | Henter alle genrer.      |
 | GET    | `/genrer/:id` | Henter en bestemt genre. |
 
 ### Kunder
 
-| Method | Route         | Beskrivelse                      |
-| ------ | ------------- | -------------------------------- |
+| Method | Route         | Beskrivelse              |
+| ------ | ------------- | ------------------------ |
 | GET    | `/kunder`     | Henter alle kunder.      |
 | GET    | `/kunder/:id` | Henter en bestemt kunde. |
 
@@ -440,8 +442,8 @@ Der findes ikke separate endpoints til oprettelse, ændring eller sletning af ku
 
 ### Sale
 
-| Method | Route       | Beskrivelse                    |
-| ------ | ----------- | ------------------------------ |
+| Method | Route       | Beskrivelse            |
+| ------ | ----------- | ---------------------- |
 | GET    | `/sale`     | Henter alle sale.      |
 | GET    | `/sale/:id` | Henter en bestemt sal. |
 
@@ -452,7 +454,5 @@ Projektets SQL-filer findes i mappen database/.
 schema.sql – indeholder oprettelsen af databasens tabeller og relationer, herunder filmens standardpris og billetprisen.
 
 seed.sql – indeholder projektets testdata.
-
-migrations/20261229_add_film_standardpris.sql – tilføjer standardpris til film i databaser, der er oprettet med den tidligere struktur. Kør den kun én gang på en eksisterende database.
 
 Databasens E/R-diagram findes i docs-mappen og viser tabeller, felter, datatyper, primærnøgler og fremmednøgler.
