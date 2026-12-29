@@ -71,6 +71,10 @@ body {
   border: 1px solid #3b4252;
   border-radius: 9px;
   padding: 8px 12px;
+  background: #17191f;
+  color: #f3f4f6;
+  font: inherit;
+}
 
 .film-page-header p {
   margin: 10px 0 0;
@@ -152,8 +156,9 @@ body {
 
   .sale-oversigt {
     grid-template-columns: 1fr;
+  }
+}
 
-    
 .film-toolbar select {
   min-width: 165px;
   appearance: none;
