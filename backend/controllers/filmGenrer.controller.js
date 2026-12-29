@@ -18,9 +18,3 @@ export async function addGenreToFilm(req, res) {
 
   res.status(201).json(filmGenre);
 }
-
-export async function removeGenreFromFilm(req, res) {
-  await filmGenrerService.removeGenreFromFilm(req.params.filmId, req.params.genreId);
-
-  res.sendStatus(204);
-}

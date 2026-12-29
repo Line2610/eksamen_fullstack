@@ -39,17 +39,6 @@ export async function opretFilm(data) {
   return handleResponse(response);
 }
 
-// Opdater film
-export async function opdaterFilm(id, data) {
-  const response = await fetch(`${API_URL}/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-
-  return handleResponse(response);
-}
-
 // Slet film
 export async function sletFilm(id) {
   const response = await fetch(`${API_URL}/${id}`, {

@@ -13,19 +13,3 @@ export async function getSalById(req, res) {
   }
   res.status(200).json(sal);
 }
-
-export async function updateSal(req, res) {
-  const sal = await saleRepository.updateSal(req.params.id, req.body);
-  if (!sal) {
-    throw new HTTPError(404, "Sal ikke fundet");
-  }
-  res.status(200).json(sal);
-}
-
-export async function deleteSal(req, res) {
-  const sal = await saleRepository.deleteSal(req.params.id);
-  if (!sal) {
-    throw new HTTPError(404, "Sal ikke fundet");
-  }
-  res.status(200).json(sal);
-}
