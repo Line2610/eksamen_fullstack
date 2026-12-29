@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { hentAlleFilmMedGenrer, opretFilm, sletFilm } from "../services/filmService.jsx";
 import { hentAlleGenrer, tilfoejGenreTilFilm } from "../services/genreService.jsx";
+import FilmForm from "../components/film/FilmForm.jsx";
+import FilmTable from "../components/film/FilmTable.jsx";
 
 const tomFilm = {
   titel: "",
@@ -10,18 +12,6 @@ const tomFilm = {
   premiere: "",
   standardpris: "",
 };
-
-function formaterDato(dato) {
-  const parsedDato = new Date(dato);
-  if (!dato || Number.isNaN(parsedDato.getTime())) return "–";
-
-  return parsedDato.toLocaleDateString("da-DK", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Europe/Copenhagen",
-  });
-}
 
 export default function Filmoversigt() {
   const [film, setFilm] = useState([]);
@@ -33,6 +23,13 @@ export default function Filmoversigt() {
   const [nyFilm, setNyFilm] = useState(tomFilm);
   const [valgteGenrer, setValgteGenrer] = useState([]);
   const [gemmer, setGemmer] = useState(false);
+
+  function handleFilmChange(felt, vaerdi) {
+    setNyFilm((nuværende) => ({
+      ...nuværende,
+      [felt]: vaerdi,
+    }));
+  }
 
   async function hentData() {
     const [filmData, genreData] = await Promise.all([hentAlleFilmMedGenrer(), hentAlleGenrer()]);
@@ -91,7 +88,10 @@ export default function Filmoversigt() {
     setFejl("");
 
     try {
-      const oprettetFilm = await opretFilm(nyFilm);
+      const oprettetFilm = await opretFilm({
+        ...nyFilm,
+        varighed_min: Number(nyFilm.varighed_min),
+      });
 
       try {
         await Promise.all(valgteGenrer.map((genreId) => tilfoejGenreTilFilm(oprettetFilm.id, genreId)));
@@ -148,58 +148,12 @@ export default function Filmoversigt() {
           ))}
         </select>
       </div>
+      <FilmTable film={visteFilm} onDelete={handleSlet} />
 
-      <div className="film-table-wrap">
-        <table className="film-table">
-          <thead>
-            <tr>
-              <th>Titel</th>
-              <th>Genre</th>
-              <th>Alder</th>
-              <th>Varighed</th>
-              <th>Premiere</th>
-              <th>Handlinger</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visteFilm.length === 0 ? (
-              <tr>
-                <td className="film-empty" colSpan="6">
-                  Ingen film i denne genre.
-                </td>
-              </tr>
-            ) : (
-              visteFilm.map((filmen) => (
-                <tr key={filmen.id}>
-                  <td className="film-title-cell">{filmen.titel}</td>
-                  <td>
-                    <div className="film-genre-tags">
-                      {filmen.genrer.map((genre) => (
-                        <span className="film-genre-tag" key={genre}>
-                          {genre}
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-                  <td>{filmen.alder}</td>
-                  <td>{filmen.varighed_min} min</td>
-                  <td>{formaterDato(filmen.premiere)}</td>
-                  <td>
-                    <div className="film-actions">
-                      <button className="film-action" type="button" onClick={() => handleSlet(filmen)}>
-                        Slet
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
       <p className="film-count">
         Viser {visteFilm.length} af {film.length} film
       </p>
+
 
       {formularAaben && (
         <div
@@ -269,6 +223,7 @@ export default function Filmoversigt() {
           </section>
         </div>
       )}
+      {formularAaben && <FilmForm film={nyFilm} genrer={genrer} valgteGenrer={valgteGenrer} gemmer={gemmer} onFilmChange={handleFilmChange} onGenreToggle={skiftGenre} onSubmit={handleOpret} onClose={lukFormular} />}
     </section>
   );
 }

@@ -6,3 +6,13 @@ export async function hentAlleForestillinger() {
   const response = await fetch(API_URL);
   return handleResponse(response);
 }
+
+export async function opretForestilling(data) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+  return handleResponse(response);
+}

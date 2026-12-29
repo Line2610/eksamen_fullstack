@@ -32,6 +32,12 @@ export async function getForestillingerByFilmId(filmId) {
   return result.rows;
 }
 
+export async function createForestillinger(data) {
+  const { film_id, sal_id, starttidspunkt } = data;
+  const result = await pool.query("INSERT INTO forestillinger (film_id, sal_id, starttidspunkt) VALUES ($1, $2, $3) RETURNING *", [film_id, sal_id, starttidspunkt]);
+  return result.rows[0];
+}
+
 export async function erSalOptaget(salId, starttidspunkt, sluttidspunkt) {
   const result = await pool.query(
     `SELECT EXISTS (
