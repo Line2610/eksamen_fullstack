@@ -68,9 +68,9 @@ http://localhost:5173
 
 Frontenden kommunikerer med backenden via HTTP-requests til backendens API-endpoints.
 
-For at flere frontends kan dele data, skal de alle pege på den samme backend, og den backend skal bruge den samme PostgreSQL-database. Hvis hver frontend bruger sin egen backend på `localhost`, får hver klient typisk vist data fra sin egen database.
+For at flere frontends kan dele data, skal én computer køre backend og PostgreSQL-databasen, og alle frontends skal pege på den backend. Start backend og database på denne computer, og sørg for, at firewall tillader forbindelser til port 3000 fra jeres betroede lokale netværk.
 
-Frontendens backend-adresse kan sættes i `frontend/.env`. Kopiér `frontend/.env.example`, og sæt `VITE_API_BASE_URL` til backendens adresse. På samme computer bruges `http://localhost:3000`; på andre computere skal adressen pege på computeren eller serveren, hvor den fælles backend kører, eksempelvis `http://192.168.1.10:3000`. Genstart Vite, når `.env` ændres.
+På backend-computeren bruges `http://localhost:3000`. Find computerens lokale IP-adresse (fx `192.168.1.10`), og på hver anden computer oprettes `frontend/.env` som en kopi af `frontend/.env.example`; sæt derefter `VITE_API_BASE_URL=http://192.168.1.10:3000` med den rigtige IP. `.env` er lokal og skal ikke committes. Genstart frontendens Vite-server efter ændringen.
 
 Forestillingssiden henter automatisk listen igen hvert femte sekund, så forestillinger oprettet fra en anden frontend vises uden manuel genindlæsning, når alle klienter bruger samme backend.
 

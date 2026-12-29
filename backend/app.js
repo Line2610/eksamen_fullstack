@@ -29,8 +29,8 @@ app.use(saleRouter);
 
 app.use(errorhandler);
 
-app.listen(port, () => {
-  console.log(`Server kører på http://localhost:${port}`);
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Server lytter på port ${port}. Brug http://localhost:${port} lokalt eller backend-computerens IP-adresse fra andre enheder.`);
 });
 
 export default app;
