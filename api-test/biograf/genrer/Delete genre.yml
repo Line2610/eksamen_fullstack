@@ -1,6 +1,7 @@
 info:
   name: Delete genre
   type: http
+  seq: 1
 
 http:
   method: DELETE

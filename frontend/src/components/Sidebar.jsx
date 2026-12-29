@@ -1,105 +1,123 @@
-export default function Sidebar({ activePage, onPageChange }) {
-  return (
-    <>
-      <aside className="sidebar">
-        <h2 className="sidebar-title">Administration</h2>
+import { NavLink, Outlet } from "react-router-dom";
 
-        <nav>
-          <ul className="sidebar-nav">
-            <li>
-              <a href="/Dashboard">
-                <span>Dashboard</span>
-              </a>
-            </li>
-            <li>
-              <button
-                className={`sidebar-link${activePage === "forestillinger" ? " active" : ""}`}
-                type="button"
-                aria-current={activePage === "forestillinger" ? "page" : undefined}
-                onClick={() => onPageChange("forestillinger")}
-              >
-                <span>Forestillinger</span>
-              </button>
-            </li>
-            <li>
-              <a href="Billetter">
-                <span>Billetter</span>
-              </a>
-            </li>
-            <li>
-              <button className={`sidebar-link${activePage === "films" ? " active" : ""}`} type="button" onClick={() => onPageChange("films")} aria-current={activePage === "films" ? "page" : undefined}>
-                <span>Filmoversigt</span>
-              </button>
-            </li>
 
-            <li>
-              <a className="active" href="Sale" aria-current="page">
-                <span>Sale</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </aside>
-      <style>{`
-        .sidebar {
-          box-sizing: border-box;
-          width: 280px;
-          min-height: 100vh;
-          padding: 24px 14px;
-          background: #1b1e27;
-        }
+export default function Sidebar() {
+ return (
+   <div className="app-layout">
+     <aside className="sidebar">
+       <h2 className="sidebar-title">Administration</h2>
 
-        .sidebar-title {
-          margin: 0 0 20px 10px;
-          color: #aab4c7;
-          font-size: 18px;
-          font-weight: 700;
-          text-transform: uppercase;
-        }
 
-        .sidebar-nav {
-          margin: 0;
-          padding: 0;
-          list-style: none;
-        }
+       <nav>
+         <ul className="sidebar-nav">
+           <li>
+             <NavLink to="/dashboard">
+               <span>Dashboard</span>
+             </NavLink>
+           </li>
 
-        .sidebar-nav a {
-          display: block;
-          margin-bottom: 8px;
-          padding: 14px 12px;
-          border-radius: 10px;
-          color: #aab4c7;
-          font-size: 18px;
-          text-decoration: none;
-        }
 
-        .sidebar-nav .sidebar-link {
-          box-sizing: border-box;
-          display: block;
-          width: 100%;
-          margin-bottom: 8px;
-          border: 0;
-          border-radius: 10px;
-          padding: 14px 12px;
-          background: transparent;
-          color: #aab4c7;
-          font: inherit;
-          font-size: 18px;
-          text-align: left;
-          cursor: pointer;
-        }
+           <li>
+             <NavLink to="/film">
+               <span>Filmoversigt</span>
+             </NavLink>
+           </li>
 
-        .sidebar-nav a:hover,
-        .sidebar-nav a:focus-visible,
-        .sidebar-nav .sidebar-link:hover,
-        .sidebar-nav .sidebar-link:focus-visible,
-        .sidebar-nav .sidebar-link.active {
-          background: #252c40;
-        }
 
-       
-        }
-      `}</style>
-    </>
-  );
+           <li>
+             <NavLink to="/forestillinger">
+               <span>Forestillinger</span>
+             </NavLink>
+           </li>
+
+
+           <li>
+             <NavLink to="/billetter">
+               <span>Billetter</span>
+             </NavLink>
+           </li>
+
+
+           <li>
+             <NavLink to="/sale">
+               <span>Sale</span>
+             </NavLink>
+           </li>
+
+
+         </ul>
+       </nav>
+     </aside>
+
+
+     <main className="main-content">
+       <Outlet />
+     </main>
+
+
+     <style>{`
+       .app-layout {
+         display: flex;
+         min-height: 100vh;
+       }
+
+
+       .sidebar {
+         box-sizing: border-box;
+         width: 280px;
+         min-height: 100vh;
+         padding: 24px 14px;
+         background: #1b1e27;
+         flex-shrink: 0;
+       }
+
+
+       .sidebar-title {
+         margin: 0 0 20px 10px;
+         color: #aab4c7;
+         font-size: 18px;
+         font-weight: 700;
+         text-transform: uppercase;
+       }
+
+
+       .sidebar-nav {
+         margin: 0;
+         padding: 0;
+         list-style: none;
+       }
+
+
+       .sidebar-nav a {
+         display: block;
+         margin-bottom: 8px;
+         padding: 14px 12px;
+         border-radius: 10px;
+         color: #aab4c7;
+         font-size: 18px;
+         text-decoration: none;
+       }
+
+
+       .sidebar-nav a:hover,
+       .sidebar-nav a:focus-visible {
+         background: #252c40;
+       }
+
+
+       .sidebar-nav a.active {
+         background: #252c40;
+         color: white;
+       }
+
+
+       .main-content {
+         flex: 1;
+         padding: 30px;
+         min-width: 0;
+       }
+     `}</style>
+   </div>
+ );
 }
+

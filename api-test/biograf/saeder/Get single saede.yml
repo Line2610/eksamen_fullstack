@@ -1,6 +1,7 @@
 info:
   name: Get single saede
   type: http
+  seq: 1
 
 http:
   method: GET

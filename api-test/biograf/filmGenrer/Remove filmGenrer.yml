@@ -1,6 +1,7 @@
 info:
   name: Remove filmGenrer
   type: http
+  seq: 1
 
 http:
   method: DELETE

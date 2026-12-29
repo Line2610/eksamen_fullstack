@@ -1,20 +1,22 @@
-import { useState } from "react";
-import Sidebar from "./components/Sidebar";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Filmoversigt from "./pages/Filmoversigt";
 import Forestillinger from "./pages/Forestillinger";
+import Sidebar from "./components/Sidebar.jsx";
 
 function App() {
-  const [activePage, setActivePage] = useState("films");
-
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      <Sidebar activePage={activePage} onPageChange={setActivePage} />
-      <main style={{ flex: 1, minWidth: 0, padding: "24px" }}>
-        {activePage === "films" && <Filmoversigt />}
-        {activePage === "forestillinger" && <Forestillinger />}
-      </main>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Sidebar />}>
+          <Route index element={<Navigate to="/film" replace />} />
+          <Route path="film" element={<Filmoversigt />} />
+          <Route path="forestillinger" element={<Forestillinger />} />
+          <Route path="*" element={<Navigate to="/film" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
 export default App;
+

@@ -1,6 +1,7 @@
 info:
   name: Create kunde
   type: http
+  seq: 1
 
 http:
   method: POST

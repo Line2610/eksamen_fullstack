@@ -1,10 +1,11 @@
 info:
   name: Delete forestilling
   type: http
+  seq: 1
 
 http:
   method: DELETE
-  url: " http://localhost:3000/forestillinger/:id"
+  url: http://localhost:3000/forestillinger/:id
   params:
     - name: id
       value: ""

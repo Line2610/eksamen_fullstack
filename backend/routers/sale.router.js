@@ -3,9 +3,9 @@ import express from "express";
 
 const saleRouter = express.Router();
 
-saleRouter.get("/saleRouter", saleController.getAllSale);
-saleRouter.get("/saleRouter/:id", saleController.getSalById);
-saleRouter.put("/saleRouter/:id", saleController.updateSal);
-saleRouter.delete("/saleRouter/:id", saleController.deleteSal);
+saleRouter.get("/sale", saleController.getAllSale);
+saleRouter.get("/sale/:id", saleController.getSalById);
+saleRouter.put("/sale/:id", saleController.updateSal);
+saleRouter.delete("/sale/:id", saleController.deleteSal);
 
 export default saleRouter;

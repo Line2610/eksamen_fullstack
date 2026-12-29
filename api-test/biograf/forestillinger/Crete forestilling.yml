@@ -1,10 +1,11 @@
 info:
   name: Crete forestilling
   type: http
+  seq: 1
 
 http:
   method: POST
-  url: " http://localhost:3000/forestillinger"
+  url: http://localhost:3000/forestillinger
   auth: inherit
 
 settings:
