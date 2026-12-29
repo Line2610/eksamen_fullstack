@@ -2,7 +2,7 @@ import pool from "../db.js";
 
 export async function getAllForestillinger() {
   const result = await pool.query(`SELECT forestillinger.id, forestillinger.film_id, film.titel, film.varighed_min, forestillinger.sal_id, sale.navn AS sal_navn,
-            forestillinger.starttidspunkt, forestillinger.pris
+            forestillinger.starttidspunkt
      FROM forestillinger
      JOIN film ON film.id = forestillinger.film_id
      JOIN sale ON sale.id = forestillinger.sal_id
@@ -13,7 +13,7 @@ export async function getAllForestillinger() {
 export async function getForestillingerById(id) {
   const result = await pool.query(
     `SELECT forestillinger.id, forestillinger.film_id, film.titel, film.varighed_min, forestillinger.sal_id, sale.navn AS sal_navn,
-            forestillinger.starttidspunkt, forestillinger.pris
+            forestillinger.starttidspunkt
      FROM forestillinger
      JOIN film ON film.id = forestillinger.film_id
      JOIN sale ON sale.id = forestillinger.sal_id
@@ -30,6 +30,12 @@ export async function getForestillingerById(id) {
 export async function getForestillingerByFilmId(filmId) {
   const result = await pool.query("SELECT * FROM forestillinger WHERE film_id = $1", [filmId]);
   return result.rows;
+}
+
+export async function createForestillinger(data) {
+  const { film_id, sal_id, starttidspunkt } = data;
+  const result = await pool.query("INSERT INTO forestillinger (film_id, sal_id, starttidspunkt) VALUES ($1, $2, $3) RETURNING *", [film_id, sal_id, starttidspunkt]);
+  return result.rows[0];
 }
 
 export async function erSalOptaget(salId, starttidspunkt, sluttidspunkt) {

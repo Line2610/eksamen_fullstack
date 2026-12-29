@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { hentAlleForestillinger } from "../services/forestillingService";
 import { hentAlleSale } from "../services/saleService";
+import OpretForestilling from "../components/OpretForestilling.jsx";
 
 export default function Forestillinger() {
   const [forestillinger, setForestillinger] = useState([]);
@@ -8,6 +9,16 @@ export default function Forestillinger() {
   const [valgtDato, setValgtDato] = useState(new Date().toLocaleDateString("en-CA"));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  async function opdaterEfterOprettelse(starttidspunkt) {
+    try {
+      const forestillingsData = await hentAlleForestillinger();
+      setForestillinger(forestillingsData);
+      setValgtDato(starttidspunkt.slice(0, 10));
+    } catch (error) {
+      setError(`Forestillingen blev oprettet, men listen kunne ikke opdateres: ${error.message}`);
+    }
+  }
 
   // Hent forestillinger og sale fra backend
   useEffect(() => {
@@ -75,10 +86,13 @@ export default function Forestillinger() {
       <header className="forestillinger-header">
         <h1>Forestillinger</h1>
 
-        <div className="dato-vaelger">
-          <label htmlFor="dato">Vælg dato:</label>
+        <div className="forestillinger-handlinger">
+          <div className="dato-vaelger">
+            <label htmlFor="dato">Vælg dato:</label>
 
-          <input type="date" id="dato" value={valgtDato} onChange={(e) => setValgtDato(e.target.value)} />
+            <input type="date" id="dato" value={valgtDato} onChange={(e) => setValgtDato(e.target.value)} />
+          </div>
+          <OpretForestilling sale={sale} onOprettet={opdaterEfterOprettelse} />
         </div>
       </header>
 
