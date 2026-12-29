@@ -25,6 +25,11 @@ export async function opretForestilling(data) {
     throw new HTTPError(400, "Starttidspunkt skal være i fremtiden");
   }
 
+  // 4. Undersøg om forestillingen ligger før filmens premiere
+  if (starttidspunkt < new Date(film.premiere)) {
+    throw new HTTPError(400, "Forestillingen kan ikke ligge før filmens premiere");
+  }
+
   // 5. Beregn forestillingens sluttidspunkt
   const sluttidspunkt = new Date(starttidspunkt.getTime() + film.varighed_min * 60 * 1000);
 

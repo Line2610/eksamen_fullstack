@@ -36,13 +36,3 @@ export async function addGenreToFilm(data) {
   // 4. Opret relationen
   return filmGenreRepository.createFilmGenre(data.film_id, data.genrer_id);
 }
-
-export async function removeGenreFromFilm(filmId, genrerId) {
-  const filmGenre = await filmGenreRepository.deleteFilmGenre(filmId, genrerId);
-
-  if (!filmGenre) {
-    throw new HTTPError(404, "Film-genren blev ikke fundet");
-  }
-
-  return filmGenre;
-}

@@ -1,4 +1,5 @@
 import * as filmRepository from "../repositories/film.repository.js";
+import * as sletFilmService from "../services/sletFilm.service.js";
 import HTTPError from "../errorhandling/HTTPError.js";
 
 export async function getAllFilm(_req, res) {
@@ -19,18 +20,7 @@ export async function createFilm(req, res) {
   res.status(201).json(film);
 }
 
-export async function updateFilm(req, res) {
-  const film = await filmRepository.updateFilm(req.params.id, req.body);
-  if (!film) {
-    throw new HTTPError(404, "Film ikke fundet");
-  }
-  res.status(200).json(film);
-}
-
 export async function deleteFilm(req, res) {
-  const film = await filmRepository.deleteFilm(req.params.id);
-  if (!film) {
-    throw new HTTPError(404, "Film ikke fundet");
-  }
+  const film = await sletFilmService.sletFilm(req.params.id);
   res.status(200).json(film);
 }
