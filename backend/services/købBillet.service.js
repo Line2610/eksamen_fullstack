@@ -31,6 +31,11 @@ export async function deleteBillet(id) {
 
 export async function koebBillet(data) {
   const forestilling = await forestillingRepository.getForestillingerById(data.forestilling_id);
+
+  if (!Number.isFinite(Number(data.pris)) || Number(data.pris) <= 0) {
+    throw new HTTPError(400, "Billetprisen skal være større end 0");
+  }
+
   if (!forestilling) {
     throw new HTTPError(404, "Forestilling ikke fundet");
   }
@@ -67,7 +72,7 @@ export async function koebBillet(data) {
     return await billetRepository.createBillet({
       ...data,
       koebetidspunkt: new Date(),
-      pris: forestilling.pris,
+      pris: Number(data.pris),
     });
   } catch (error) {
     if (error.code === "23505") {
@@ -81,6 +86,10 @@ export async function koebBillet(data) {
 export async function koebBilletMedNyKunde(data) {
   const { kunde, forestilling_id, saede_ids } = data;
   const kundeFelter = ["fornavn", "efternavn", "telefon_nr", "email"];
+
+  if (!Number.isFinite(Number(pris)) || Number(pris) <= 0) {
+    throw new HTTPError(400, "Billetprisen skal være større end 0");
+  }
 
   if (!kunde || kundeFelter.some((felt) => typeof kunde[felt] !== "string" || !kunde[felt].trim())) {
     throw new HTTPError(400, "Udfyld fornavn, efternavn, telefonnummer og email");
@@ -102,7 +111,7 @@ export async function koebBilletMedNyKunde(data) {
     await client.query("BEGIN");
     transactionStarted = true;
 
-    const forestillingResult = await client.query("SELECT id, sal_id, pris, starttidspunkt FROM forestillinger WHERE id = $1", [forestilling_id]);
+    const forestillingResult = await client.query("SELECT id, sal_id, starttidspunkt FROM forestillinger WHERE id = $1", [forestilling_id]);
     const forestilling = forestillingResult.rows[0];
     if (!forestilling) {
       throw new HTTPError(404, "Forestilling ikke fundet");

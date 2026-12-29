@@ -63,6 +63,13 @@ body {
   margin-bottom: 24px;
 }
 
+.forestillinger-handlinger {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .dato-vaelger {
   display: grid;
   gap: 6px;
