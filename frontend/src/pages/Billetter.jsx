@@ -1,6 +1,8 @@
-// Billetter.jsx
-import { useEffect, useState } from "react";
+import { useState, useCallback } from "react";
+import useFetch from "../hooks/UseFetch.js";
+
 import { hentAlleBilletter, koebBilletMedNyKunde, sletBillet } from "../services/billetService";
+
 import { hentAlleKunder } from "../services/kundeService";
 import { hentAlleForestillinger } from "../services/forestillingService";
 import { hentAlleSaeder } from "../services/saedeService";
@@ -9,13 +11,9 @@ import OpretBillet from "../components/billetter/OpretBillet";
 import SolgteBilletter from "../components/billetter/SolgteBilletter";
 
 function Billetter() {
-  const [billetter, setBilletter] = useState([]);
-  const [kunder, setKunder] = useState([]);
-  const [forestillinger, setForestillinger] = useState([]);
-  const [saeder, setSaeder] = useState([]);
-
   const [forestillingId, setForestillingId] = useState("");
   const [valgteSaedeIds, setValgteSaedeIds] = useState([]);
+
   const [kunde, setKunde] = useState({
     fornavn: "",
     efternavn: "",
@@ -23,29 +21,27 @@ function Billetter() {
     email: "",
   });
 
-  const [loading, setLoading] = useState(true);
   const [sletterBilletId, setSletterBilletId] = useState(null);
   const [fejl, setFejl] = useState("");
   const [besked, setBesked] = useState("");
 
-  async function hentData() {
-    try {
-      const [billetData, kundeData, forestillingData, saedeData] = await Promise.all([hentAlleBilletter(), hentAlleKunder(), hentAlleForestillinger(), hentAlleSaeder()]);
+  const hentData = useCallback(async () => {
+    const [billetData, kundeData, forestillingData, saedeData] = await Promise.all([hentAlleBilletter(), hentAlleKunder(), hentAlleForestillinger(), hentAlleSaeder()]);
 
-      setBilletter(billetData);
-      setKunder(kundeData);
-      setForestillinger(forestillingData);
-      setSaeder(saedeData);
-    } catch (error) {
-      setFejl(error.message || "Kunne ikke hente data.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    hentData();
+    return {
+      billetter: billetData,
+      kunder: kundeData,
+      forestillinger: forestillingData,
+      saeder: saedeData,
+    };
   }, []);
+
+  const { data, loading, error, refetch, setData } = useFetch(hentData);
+
+  const billetter = data?.billetter || [];
+  const kunder = data?.kunder || [];
+  const forestillinger = data?.forestillinger || [];
+  const saeder = data?.saeder || [];
 
   const valgtForestilling = forestillinger.find((forestilling) => String(forestilling.id) === forestillingId);
 
@@ -102,7 +98,7 @@ function Billetter() {
       setForestillingId("");
       setValgteSaedeIds([]);
 
-      await hentData();
+      await refetch();
     } catch (error) {
       setFejl(error.message || "Kunne ikke oprette billetten.");
     }
@@ -118,7 +114,10 @@ function Billetter() {
     try {
       await sletBillet(billet.id);
 
-      setBilletter((aktuelleBilletter) => aktuelleBilletter.filter((aktuelBillet) => aktuelBillet.id !== billet.id));
+      setData((nuværendeData) => ({
+        ...nuværendeData,
+        billetter: nuværendeData.billetter.filter((aktuelBillet) => aktuelBillet.id !== billet.id),
+      }));
 
       setBesked("Billetten er slettet.");
     } catch (error) {
@@ -138,6 +137,12 @@ function Billetter() {
         <h1>Billetter</h1>
         <p>Opret og administrer billetter</p>
       </div>
+
+      {error && (
+        <p className="film-error" role="alert">
+          Fejl ved hentning af data: {error}
+        </p>
+      )}
 
       <OpretBillet
         kunde={kunde}

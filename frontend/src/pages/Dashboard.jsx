@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useCallback } from "react";
 import { Link } from "react-router-dom";
+import useFetch from "../hooks/UseFetch.js";
+
 import { hentAlleFilm } from "../services/filmService.jsx";
 import { hentAlleForestillinger } from "../services/forestillingService.jsx";
 import { hentAlleSale } from "../services/saleService.jsx";
 import { API_BASE, handleResponse } from "../services/api.jsx";
+
 import { FaArrowRight, FaPlus, FaTicketAlt } from "react-icons/fa";
 import { LuCalendarPlus } from "react-icons/lu";
-import { SiGoogleclassroom } from "react-icons/si";
 
 async function hentListe(endpoint) {
   const response = await fetch(`${API_BASE}/${endpoint}`);
@@ -24,38 +26,27 @@ function formaterTidspunkt(tidspunkt) {
 }
 
 export default function Dashboard() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const hentData = useCallback(async () => {
+    const [film, forestillinger, billetter, kunder, sale] = await Promise.all([hentAlleFilm(), hentAlleForestillinger(), hentListe("billetter"), hentListe("kunder"), hentAlleSale()]);
 
-  useEffect(() => {
-    async function hentDashboard() {
-      try {
-        const [film, forestillinger, billetter, kunder, sale] = await Promise.all([hentAlleFilm(), hentAlleForestillinger(), hentListe("billetter"), hentListe("kunder"), hentAlleSale()]);
+    const nu = new Date();
 
-        const nu = new Date();
-        const kommendeForestillinger = forestillinger
-          .filter((forestilling) => new Date(forestilling.starttidspunkt) >= nu)
-          .sort((a, b) => new Date(a.starttidspunkt) - new Date(b.starttidspunkt))
-          .slice(0, 4);
+    const kommendeForestillinger = forestillinger
+      .filter((forestilling) => new Date(forestilling.starttidspunkt) >= nu)
+      .sort((a, b) => new Date(a.starttidspunkt) - new Date(b.starttidspunkt))
+      .slice(0, 4);
 
-        setData({
-          antalFilm: film.length,
-          antalForestillinger: forestillinger.length,
-          antalBilletter: billetter.length,
-          antalKunder: kunder.length,
-          antalSale: sale.length,
-          kommendeForestillinger,
-        });
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    hentDashboard();
+    return {
+      antalFilm: film.length,
+      antalForestillinger: forestillinger.length,
+      antalBilletter: billetter.length,
+      antalKunder: kunder.length,
+      antalSale: sale.length,
+      kommendeForestillinger,
+    };
   }, []);
+
+  const { data, loading, error } = useFetch(hentData);
 
   if (loading) return <p>Henter dashboard...</p>;
 
@@ -92,39 +83,48 @@ export default function Dashboard() {
 
       <section className="dashboard-section">
         <h2>Hurtige genveje</h2>
+
         <div className="dashboard-shortcuts">
           <Link className="dashboard-shortcut" to="/film">
             <span className="shortcut-icon">
               <FaPlus aria-hidden="true" />
             </span>
+
             <span className="shortcut-text">
               <strong>Opret film</strong>
               <small>Tilføj en ny film</small>
             </span>
+
             <span className="shortcut-arrow">
               <FaArrowRight aria-hidden="true" />
             </span>
           </Link>
+
           <Link className="dashboard-shortcut" to="/forestillinger">
             <span className="shortcut-icon">
               <LuCalendarPlus aria-hidden="true" />
             </span>
+
             <span className="shortcut-text">
               <strong>Opret forestilling</strong>
               <small>Planlæg en visning</small>
             </span>
+
             <span className="shortcut-arrow">
               <FaArrowRight aria-hidden="true" />
             </span>
           </Link>
+
           <Link className="dashboard-shortcut" to="/forestillinger">
             <span className="shortcut-icon">
               <FaTicketAlt aria-hidden="true" />
             </span>
+
             <span className="shortcut-text">
               <strong>Registrer billetsalg</strong>
               <small>Opret et billetkøb</small>
             </span>
+
             <span className="shortcut-arrow">
               <FaArrowRight aria-hidden="true" />
             </span>
@@ -134,6 +134,7 @@ export default function Dashboard() {
 
       <section className="dashboard-section">
         <h2>Kommende forestillinger</h2>
+
         <div className="dashboard-table-wrap">
           <table className="dashboard-table">
             <thead>
@@ -143,10 +144,11 @@ export default function Dashboard() {
                 <th>Starttidspunkt</th>
               </tr>
             </thead>
+
             <tbody>
               {data.kommendeForestillinger.length === 0 ? (
                 <tr>
-                  <td colSpan="4">Der er ingen kommende forestillinger.</td>
+                  <td colSpan="3">Der er ingen kommende forestillinger.</td>
                 </tr>
               ) : (
                 data.kommendeForestillinger.map((forestilling) => (
@@ -161,8 +163,11 @@ export default function Dashboard() {
           </table>
         </div>
       </section>
+    </section>
+  );
+}
 
-      <style>{`
+<style>{`
         .dashboard h1 {
           margin: 0;
           color: #eef0f5;
@@ -320,7 +325,4 @@ export default function Dashboard() {
           }
 
         }
-      `}</style>
-    </section>
-  );
-}
+      `}</style>;
